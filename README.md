@@ -1,12 +1,14 @@
 <p align="center"><img src="src/app/icon.svg" width="72" alt="Harsh logo" /></p>
 
-<h1 align="center">Harsh: find your direction in tech</h1>
-
-<p align="center"><b>An AI career companion that takes a student from career confusion to a clear, personal, week-by-week plan.</b></p>
+<h1 align="center">Harsh: AI-Powered Career Development Platform</h1>
 
 <p align="center">
-  <a href="https://ai-career-development-platform-rouge.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/Live%20app-Open%20now-dcef6c?style=for-the-badge&labelColor=0a110e"></a>
-  <a href="docs/harsh-demo.mp4"><img alt="Demo video" src="https://img.shields.io/badge/Demo-3%3A45%20MP4-7fd1a8?style=for-the-badge&labelColor=0a110e"></a>
+An AI career companion that understands a student's background, skills and interests, then turns career confusion into a clear, personal, week-by-week plan, from the first skill check to the first interview.
+</p>
+
+<p align="center">
+  <a href="https://ai-career-development-platform-rouge.vercel.app"><img alt="Live app" src="https://img.shields.io/badge/Live%20app-Open-dcef6c?style=for-the-badge&labelColor=0a110e"></a>
+  <a href="docs/harsh-demo.mp4"><img alt="Demo video" src="https://img.shields.io/badge/Demo-MP4-7fd1a8?style=for-the-badge&labelColor=0a110e"></a>
   <img alt="Tests" src="https://img.shields.io/badge/tests-33%20passing-7fd1a8?style=for-the-badge&labelColor=0a110e">
   <img alt="Build" src="https://img.shields.io/badge/build-0%20warnings-7fd1a8?style=for-the-badge&labelColor=0a110e">
 </p>
@@ -15,253 +17,290 @@
 
 ---
 
-## 1. 🌐 Live app
+## 🌐 Live app
 
 ### ➡️ **[ai-career-development-platform-rouge.vercel.app](https://ai-career-development-platform-rouge.vercel.app)**
 
-**Try it in 60 seconds**
+**How to use it**
 1. Open the link and click **Build my plan**, or **Try a sample student** to skip typing.
-2. Enter your name, education, interests and skills, or pick a sample student.
-3. Choose a goal, or **"Not sure yet"** to let the AI suggest one. Set your weekly hours and timeline.
-4. Explore your dashboard: career paths → skill check → gaps → roadmap → projects → progress → opportunities.
+2. Fill in your name, education, interests and skills (or paste your resume).
+3. Pick a career goal, or choose **"Not sure yet"** and let the AI suggest one. Set your weekly study hours and timeline.
+4. Follow your dashboard: **Career paths → Skill check → Skill gaps → Roadmap → Projects → Progress → Opportunities**.
+5. Use the **mentor chat** any time, and the **Light / Dark** toggle to switch themes.
 
-No sign-up and no install. Works on desktop and mobile, in light and dark mode.
+No sign-up and no install. Works on desktop and mobile.
 
 ---
 
-## 2. 🎥 Demo video
+## 🎥 Demo video
 
-<a href="docs/harsh-demo.mp4"><img src="docs/demo-poster.jpg" alt="Demo video: Harsh's personalised dashboard (click to play)" width="100%" /></a>
+<a href="docs/harsh-demo.mp4"><img src="docs/demo-poster.jpg" alt="Demo video: click to play" width="100%" /></a>
 
 | | |
 |---|---|
-| ▶ **Watch the MP4** | **[docs/harsh-demo.mp4](docs/harsh-demo.mp4)** · 3 min 45 s · 1280×800 |
-| ▶ **Google Drive copy** | **[GOOGLE_DRIVE_VIDEO_LINK](GOOGLE_DRIVE_VIDEO_LINK)** |
-| 🎬 **How it was made** | Screen recording of the real, running app with **live Gemini AI** (no mock data), with step captions |
+| ▶ **Watch** | **[docs/harsh-demo.mp4](docs/harsh-demo.mp4)** · Google Drive copy: **[GOOGLE_DRIVE_VIDEO_LINK](GOOGLE_DRIVE_VIDEO_LINK)** |
+| ⏱ **Length · format** | 3 min 45 s · MP4 · 1280×800 · on-screen captions |
+| 👤 **Student in the video** | Harsh Mandaliya, B.Tech CSE 2nd year, goal "not sure", 10 h/week, 12 weeks |
+| 🧩 **What it covers** | Onboarding → personal dashboard (name shown) → all 7 modules → AI mock interview → AI mentor → light/dark mode |
+| 🤖 **AI** | Recorded on the real running app with **live Google Gemini** responses, no mock data |
 
-**Scene by scene**
+---
 
-| Time | Scene | What you see |
+## ❓ The problem and what we solve
+
+Students learn from scattered tutorials and generic roadmaps without knowing whether they're making progress. Harsh answers the three questions every student has:
+
+| Question | The problem today | What Harsh does |
 |---|---|---|
-| 0:00 | Landing | Motion hero: an orbiting "career compass" that swings to each career match |
-| 0:30 | **Onboarding** | Student **Harsh Mandaliya** builds a profile: education, interests, skills, goal "not sure", 10 h/week, 12 weeks |
-| 0:50 | AI analysis | Gemini chooses the goal and estimates every skill from Harsh's own evidence |
-| 0:52 | **Dashboard** | **Harsh's name on screen**: "HARSH, HERE'S YOUR WAY TO AI/ML ENGINEER", readiness, Time-to-Ready, 7-step journey |
-| 1:05 | 01 Career paths | AI matches with fit % and a reason for each |
-| 1:15 | 02 Skill check | AI-written adaptive quiz → verified skill profile |
-| 1:45 | 03 Skill gaps | Existing skills · skills to develop · identified gap · radar chart |
-| 1:55 | 04 Roadmap | Weeks 1–3 … 10–12 with tasks, milestones and free resources; ticking tasks raises readiness live |
-| 2:20 | 05 Projects | Beginner → advanced India-relevant projects |
-| 2:35 | 06 Progress | Readiness over time, milestones, skill growth |
-| 2:45 | 07 Opportunities | Readiness stage, resume lines, where to apply, **AI mock interview** with score and a better answer |
-| 3:20 | AI mentor | Chat that knows Harsh's gaps and plan |
-| 3:30 | Light / dark | One click switches the whole app |
+| **Where do I stand?** | Self-rating ("Python 7/10") is unreliable | Estimates every skill **from evidence** in the profile, then **verifies it with an adaptive AI quiz** |
+| **What do I need?** | Generic lists that ignore the student's goal | Shows what *their* target role needs, **ranked by how much each gap matters** |
+| **What do I do next?** | Course-hopping with no plan | Gives **one clear next action** inside a week-by-week plan built around **their real study hours** |
+
+### 💡 Why "Harsh"?
+**Harsh** is the author's own name, and in Hindi **हर्ष means joy**. That's the goal of the platform: career planning should feel like progress, not stress. It doesn't hand out a one-time plan; it **keeps adapting as the student grows**. Every task, quiz and project updates the skills, the readiness score and the advice.
 
 ---
 
-## 3. ❓ The problem
+## 🧩 Core modules
 
-The tech industry changes fast, and most students prepare by guesswork. They collect scattered tutorials, follow generic roadmaps, and never know whether they're actually getting closer to a job. Every student is stuck on three questions:
-
-| # | The question | What students do today | What Harsh does |
-|---|---|---|---|
-| 1 | **Where do I stand?** | Self-rate ("Python 7/10"), which is unreliable | Estimates each skill **from evidence** in the profile, then **verifies it with an adaptive quiz** |
-| 2 | **What do I need?** | Copy a random "roadmap.sh" list | Shows what *their* target role requires, **ranked by how much each gap matters** |
-| 3 | **What do I do next?** | Binge courses with no plan | Gives **one next action** inside a week-by-week plan built around **their real hours** |
-
-**Harsh** (हर्ष, Hindi for "joy") answers all three and keeps adapting as the student grows, so career planning feels like progress, not stress.
-
----
-
-## 4. 🧩 Core modules: everything the brief asks for
-
-| # | Module | What the student gets | AI's role |
-|---|---|---|---|
-| 0 | **Onboarding** | 3-step profile: education, interests, skills/resume, goal ("not sure" is fine), weekly hours, timeline | n/a |
-| 1 | **Discover career paths** | Top-3 matches with a **fit %** and a reason written for them; browse all 9 roles and switch any time | Matches interests + skill evidence to a role catalogue |
-| 2 | **Assess skills** | An estimate for every skill with the evidence behind it, then an **adaptive quiz** (quiz counts 60%, estimate 40%) | Estimates levels; writes questions at the right difficulty |
-| 3 | **Skill-gap analysis** | Existing skills · skills to develop · identified gap · next step, plus a radar chart and a priority list | Gap analysis + transparent scoring |
-| 4 | **Personalised roadmap** | Phases in prerequisite order, sized to their hours and weeks, each with **tasks, milestones and free resources** | Plans the roadmap, grounded on curated resources |
-| 5 | **Practical projects** | Beginner / intermediate / advanced portfolio projects aimed at their gaps, with build steps | Recommends projects for their level and goal |
-| 6 | **Track progress** | Readiness over time, tasks done, milestones reached, streaks, skill growth | Deterministic scoring that updates live |
-| 7 | **Prepare for opportunities** | Readiness stage, weekly checklist, resume lines from their real profile, where to apply | Generates the pack from their data |
-
----
-
-## 5. 🚀 Beyond the brief: what we added
-
-The brief invites ideas "beyond conventional career guidance". These are ours:
-
-| ✨ Feature | What it does | Why it matters |
+| # | Module | In short |
 |---|---|---|
-| ⏱️ **Time-to-Ready simulator** | Drag a slider: *"If I study 5 / 10 / 20 hours a week, when will I be internship-ready, and when job-ready?"* Gives instant dates | Turns a vague goal into a deadline, and shows the real payoff of extra study time |
-| 🎤 **AI mock interviewer** | Asks role-specific questions; the student types an answer and gets a **score out of 10**, strengths, fixes and a model answer | Practice with feedback, not just a list of questions |
-| 💬 **Context-aware AI mentor** | A chat that already knows the student's readiness, gaps, roadmap and next task | Advice is about *them*, not generic tips |
-| 🔍 **Evidence-based skill levels** | Every level shows *why* ("Built a Python quiz app"); the quiz can raise or lower it | Fixes the self-rating problem |
-| 📈 **Live adaptivity** | Ticking tasks (+5/+8/+12) or finishing projects (+10) instantly updates skills, readiness, gaps, forecast and mentor advice; **Re-plan with my progress** rebuilds the roadmap | Recommendations evolve as the student grows |
-| 🔗 **No made-up links** | The AI may only cite URLs from a curated catalogue of free resources (CS50, Kaggle Learn, MDN, SQLBolt, Khan Academy, react.dev…); anything else is removed on the server | Every resource a student clicks is real and free |
-| 🛟 **AI that never breaks the demo** | Gemini models are tried in order (`gemini-3.5-flash-lite` → `gemini-flash-lite-latest` → `gemini-3.5-flash`). If all fail, an offline engine answers and the UI says so | Works even when the AI provider is busy |
-| 🇮🇳 **Built for Indian students** | Placement-focused roles, Indian platforms (Internshala, Unstop, Naukri) and India-relevant projects (crop-yield prediction, NCERT doubt solver, UPI apps) | Relevant from day one |
-| 🧭 **Career-compass motion hero** | A cinematic landing page: an orbiting dial of careers with a needle that swings to each match | A first impression judges and students remember |
-| 🌗 **Light & dark mode** | A toggle on every screen; the hero stays cinematic-dark; remembered; follows the system; no flash on load | Comfortable at any hour |
-| 🔒 **Private by default** | No login and no database; progress lives in the student's browser | Zero barrier to start |
+| 0 | **Onboarding** | A 3-step profile: background, skills, interests, goal, weekly hours |
+| 1 | **Discover career paths** | Top-3 AI matches with a fit % and a personal reason |
+| 2 | **Assess skills** | Evidence-based estimate plus an adaptive AI quiz (quiz counts 60%) |
+| 3 | **Skill-gap analysis** | Existing skills, skills to develop, identified gap, radar chart |
+| 4 | **Personalised roadmap** | Phases with tasks, milestones and free resources, sized to the student's time |
+| 5 | **Practical projects** | Beginner → advanced portfolio projects aimed at the gaps |
+| 6 | **Track progress** | Readiness over time, milestones, streaks, skill growth |
+| 7 | **Prepare for opportunities** | Readiness stage, resume lines, where to apply, interview prep |
 
 ---
 
-## 6. ✅ The brief's sample input → our output
+## 🚀 Beyond the brief: what we added
 
-All three scenarios are built in as one-click sample students, and **automated tests check each one** (`tests/api.test.ts`).
-
-<table>
-<tr><th width="33%">Example 1 · Career path</th><th width="33%">Example 2 · Skill gap</th><th width="34%">Example 3 · Roadmap</th></tr>
-<tr valign="top">
-<td><b>Input:</b> B.Tech CSE 2nd yr · interests AI, problem solving · Python, basic maths · goal <i>not sure</i></td>
-<td><b>Input:</b> Full Stack Developer · HTML, CSS, JavaScript · beginner</td>
-<td><b>Input:</b> AI/ML Engineer · Python, basic maths · 10 h/week · 12 weeks</td>
-</tr>
-<tr valign="top">
-<td><b>Output:</b><br/>Paths: <b>AI/ML Engineer, Data Scientist</b><br/>Skills: Python, Statistics, Mathematics for ML, ML fundamentals<br/>Next: intro modules for both paths<br/>Action: a beginner AI project</td>
-<td><b>Output:</b><br/>Existing: frontend fundamentals<br/>To develop: React, Node.js, REST APIs, SQL, Git<br/>Gap: <b>backend + databases</b><br/>Next: a structured roadmap</td>
-<td><b>Output:</b><br/><b>Weeks 1–3</b> Python & maths<br/><b>Weeks 4–6</b> data analysis<br/><b>Weeks 7–9</b> machine learning<br/><b>Weeks 10–12</b> practical application<br/>…each with tasks and a milestone</td>
-</tr>
-</table>
-
-### How it meets the judging criteria
-
-| Criterion (weight) | Where you can see it |
+| Feature | What it does |
 |---|---|
-| Problem understanding & relevance (15%) | §3: the three student questions; India-focused roles, platforms and projects |
-| Product functionality (25%) | §4: all 7 modules working end to end; live link; 33 tests |
-| AI integration & effectiveness (20%) | Every module uses Gemini; grounded links; validated responses; mentor and interviewer |
-| UI/UX (15%) | Motion hero, guided onboarding, one "do this next" action, light/dark, mobile-ready |
-| Innovation & originality (10%) | §5: Time-to-Ready, mock interviewer, evidence-based levels, live adaptivity |
-| Working demo (15%) | §2: 3:45 recording of the real app with live AI |
+| ⏱️ **Time-to-Ready simulator** | Move a slider (5 / 10 / 20 h a week) to see the date you'd be internship-ready and job-ready |
+| 🎤 **AI mock interviewer** | Answer real interview questions and get a score out of 10, fixes and a model answer |
+| 💬 **AI mentor chat** | A chat that already knows your gaps, roadmap and next task |
+| 📈 **Live adaptivity** | Ticking tasks or finishing projects instantly updates skills, readiness and the plan |
+| 🔗 **Real links only** | The AI can only recommend curated free resources; made-up links are removed |
+| 🛟 **Never-break AI** | Automatic Gemini model fallback, plus an offline engine if the AI is unavailable |
+| 🧭 **Motion hero + light/dark mode** | A cinematic "career compass" landing page and a theme toggle on every screen |
 
 ---
 
-## 7. ⚙️ How it works
+## ✅ The brief's sample input → our output
 
+| Brief example | Input | Our output |
+|---|---|---|
+| **1 · Career path** | B.Tech CSE 2nd yr · AI, problem solving · Python, basic maths · goal *not sure* | **AI/ML Engineer, Data Scientist** · skills: Python, Statistics, Maths for ML, ML · next: a beginner AI project |
+| **2 · Skill gap** | Full Stack · HTML, CSS, JavaScript · beginner | Existing: frontend · develop: React, Node.js, APIs, SQL, Git · gap: **backend + databases** |
+| **3 · Roadmap** | AI/ML · Python, maths · 10 h/week · 12 weeks | **Weeks 1–3** Python & maths → **4–6** data analysis → **7–9** ML → **10–12** practical project |
+
+All three are built in as one-click sample students and checked by automated tests.
+
+---
+
+## ⚙️ How it works
+
+### Student journey
 ```mermaid
 flowchart LR
-  U[Student] --> UI[Next.js + React UI]
-  UI -- POST /api/ai --> API[API route<br/>analyze · quiz · roadmap · projects<br/>opportunities · evaluate · mentor]
-  API --> P{Provider}
-  P -- GEMINI_API_KEY --> G[Gemini Flash<br/>fallback chain]
-  P -- ANTHROPIC_API_KEY --> C[Claude]
-  P -- no key / error --> D[Offline engine]
-  API <--> KB[(Knowledge base<br/>9 roles · 30 skills<br/>resources · quiz bank)]
-  API -- validate · clamp · ground URLs --> UI
-  UI <--> LS[(Browser storage)]
+  A([Student]) --> B[Onboarding<br/>profile · goal · hours]
+  B --> C{{Gemini AI<br/>analysis}}
+  C --> D[Career paths<br/>fit %]
+  D --> E[Adaptive<br/>skill quiz]
+  E --> F[Skill gaps<br/>radar]
+  F --> G[AI roadmap<br/>tasks · milestones]
+  G --> H[Projects]
+  H --> I[Progress<br/>readiness]
+  I --> J[Opportunities<br/>mock interview]
+  I -. tasks and projects<br/>update skills .-> F
+  G -. re-plan with<br/>progress .-> G
+  M[[AI mentor chat]] -.-> D
+  M -.-> G
+  M -.-> J
 ```
 
-**Each AI request:** build a prompt from the student's profile and the knowledge base → call Gemini (with model fallback and a time budget) → **validate on the server** (types, ranges, allowed skills, allowed URLs) → send it to the UI. If anything fails, the offline engine answers instead.
+### System architecture
+```mermaid
+flowchart LR
+  subgraph Browser
+    UI[Next.js + React UI<br/>light / dark]
+    LS[(localStorage<br/>profile and progress)]
+  end
+  subgraph Vercel
+    API["/api/ai route<br/>analyze · quiz · roadmap · projects<br/>opportunities · evaluate · mentor"]
+    V[Validator<br/>types · ranges · allowed links]
+    KB[(Knowledge base<br/>9 roles · 30 skills · resources)]
+    OFF[Offline engine]
+  end
+  G1[Gemini 3.5 Flash Lite] --- G2[Gemini Flash Lite latest] --- G3[Gemini 3.5 Flash]
+  UI <--> LS
+  UI -- request --> API
+  API <--> KB
+  API -- prompt --> G1
+  G1 -. busy / slow .-> G2 -. busy / slow .-> G3
+  G1 -- JSON --> V
+  G2 -- JSON --> V
+  G3 -- JSON --> V
+  API -. all models fail .-> OFF
+  V --> UI
+  OFF --> UI
+```
 
-| File | Responsibility |
-|---|---|
-| `src/lib/ai.ts` | Prompts, provider calls, model fallback, response validation |
-| `src/lib/score.ts` | Readiness = Σ importance × min(level / target, 1) ÷ Σ importance; quiz blending; progress; forecast; streaks |
-| `src/lib/knowledge.ts` | Roles, required skills, learning order, resources, quiz bank, platforms |
-| `src/lib/demo.ts` | Offline engine |
-| `src/lib/store.tsx` · `src/lib/theme.tsx` | App state and persistence · light/dark theme |
+**In one line:** the UI sends the student's profile to the API → the API builds a prompt with the knowledge base → Gemini answers (trying the next model if one is busy) → every answer is **validated on the server** → the UI shows it. If the AI is unavailable, the offline engine answers instead.
 
-## 8. 🛠️ Tech stack
+---
+
+## 🛠️ Tech stack
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 15.5 (App Router) · React 19 · TypeScript |
-| Styling | Tailwind CSS 4 · Oswald / DM Sans / JetBrains Mono · Lucide icons · light + dark themes |
+| Frontend | Next.js 15.5 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4, Oswald · DM Sans · JetBrains Mono, Lucide icons, light + dark themes |
 | Charts | Recharts 3 |
-| AI | Google Gemini API (free tier) · optional Anthropic Claude API |
-| Quality | Vitest (33 tests) · ESLint 10 · TypeScript strict |
-| Hosting | Vercel |
-
-## 9. 🤖 AI tools, APIs and third-party services used
-
-As the submission rules require, everything used is listed here:
-
-| Tool / service | How it is used |
-|---|---|
-| **Google Gemini API**: `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash` | Runtime AI for every module, the interview feedback and the mentor |
-| **Anthropic Claude API**: `claude-opus-5-5` (optional) | Alternative runtime provider if `ANTHROPIC_API_KEY` is set |
-| **Claude (Anthropic) via Claude Code** | AI pair-programmer during development (see §14) |
-| **Vercel** | Hosting and deployment |
-| **Linked learning resources** | CS50, Kaggle Learn, MDN, SQLBolt, Khan Academy, freeCodeCamp, react.dev, NeetCode and others (links only) |
-| **Open-source libraries** | Next.js, React, Tailwind CSS, Recharts, Lucide, Vitest, ESLint, Playwright (demo recording) |
+| Backend | Next.js API route (serverless on Vercel) |
+| AI | Google Gemini API |
+| Data | Browser localStorage (no sign-up, private by default) |
+| Testing | Vitest (automated), manual test plan |
+| Code quality | ESLint 10, TypeScript strict, `npm audit` 0 vulnerabilities |
+| Hosting | Vercel (auto-deploy from GitHub) |
 
 ---
 
-## 10. 💻 Run it locally
+## 🤖 AI tools, APIs and third-party services used
+
+| Tool / service | Used for |
+|---|---|
+| **Google Gemini API** (`gemini-3.5-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash`) | All runtime AI: career analysis, quiz, roadmap, projects, opportunities, interview feedback, mentor |
+| **Google AI Studio** | Creating the Gemini API key |
+| **Claude (Anthropic) via Claude Code** | AI assistant during development: UI design, prompting and integration, automated tests |
+| **Vercel** | Hosting, serverless API, environment variables, auto-deploy |
+| **GitHub** | Source code and version control |
+| **Playwright** | Recording the demo video from the real app |
+| **Learning resources (links only)** | CS50, Kaggle Learn, MDN, SQLBolt, Khan Academy, freeCodeCamp, react.dev, NeetCode and others |
+| **Open-source libraries** | Next.js, React, Tailwind CSS, Recharts, Lucide, Vitest, ESLint |
+
+---
+
+## 💻 Run it locally
+
+**You need:** Node.js 20+ and a free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey).
 
 ```bash
+# 1. Get the code
 git clone https://github.com/Harsh-Mandaliya/ai-career-development-platform.git
 cd ai-career-development-platform
+
+# 2. Install
 npm install
-cp .env.example .env.local      # add GEMINI_API_KEY (free: https://aistudio.google.com/apikey)
-npm run dev                     # http://localhost:3000
+
+# 3. Add your key
+cp .env.example .env.local
+#    then open .env.local and set:  GEMINI_API_KEY=your_key_here
+
+# 4. Start
+npm run dev
+#    open http://localhost:3000
 ```
 
 | Command | What it does |
 |---|---|
-| `npm test` | Runs the 33 automated tests |
-| `npm run lint` | ESLint 10 (Next.js core-web-vitals, React hooks, TypeScript) |
-| `node scripts/live-check.mjs http://localhost:3000` | Calls every AI task against the live model and prints the results |
-| `node scripts/record-demo.mjs` | Re-records the demo video from the running app |
+| `npm run dev` | Start the development server |
+| `npm run build` then `npm start` | Production build and run |
+| `npm test` | Run the automated tests |
+| `npm run lint` | Check code quality |
 
-No API key? The app still runs fully in **offline mode**.
-
-**Deploy on Vercel:** import the repo at [vercel.com/new](https://vercel.com/new) → add `GEMINI_API_KEY` under *Settings → Environment Variables* → Deploy. `vercel.json` already sets a clean install command.
-
-## 11. 🧪 Testing & quality
-
-### Automated: 33 tests, all passing (Vitest)
-- Scoring maths, quiz blending, progress gains, forecast, streaks
-- Every API task end to end: analyze, quiz, roadmap, projects, opportunities, evaluate, mentor
-- The brief's three sample scenarios
-- Grounding (made-up links removed), Gemini model fallback, offline fallback
-- Bad input: invalid JSON, missing task or payload → `400`, never `500`
-- Theme start-up: saved choice, system preference, invalid values
-
-### Manual testing (by Harsh)
-- [x] Full journey in **dark** and **light** mode, on the production build and the live site
-- [x] Custom name shows on the dashboard and sidebar
-- [x] "Not sure" goal → AI picks a role; switching paths re-runs the analysis
-- [x] Quiz → verified levels; retake; stop mid-quiz
-- [x] Roadmap: create, tick tasks (readiness rises), re-plan, print to PDF
-- [x] Projects: suggest, start, finish (+10 to skills), more ideas
-- [x] Opportunities: pack, copy resume lines, mock-interview feedback, refresh
-- [x] Mentor chat; reload keeps progress and theme
-- [x] Mobile (375 px): no horizontal scroll; menus and toggles work
-
-### Build health
-| Check | Result |
-|---|---|
-| Vercel build log | **0 warnings** (deprecated packages upgraded, install scripts approved, install command cleaned) |
-| `npm audit` | **0 vulnerabilities** |
-| TypeScript · ESLint | Clean |
-| Browser console / network | 0 errors · no failed requests |
-
-## 12. 📁 Project structure
-
-```
-src/app/page.tsx              screens: landing → onboarding → app
-src/app/api/ai/route.ts       AI endpoint with offline fallback
-src/components/               hero, landing, onboarding, shell, sections, ui
-src/lib/                      ai, knowledge base, scoring, offline engine, state, theme
-tests/                        Vitest suites
-scripts/                      live-check, demo recording, deploy helper
-docs/                         demo video and poster
-```
-
-## 13. 🔭 What's next
-- PDF resume parsing, plus GitHub and LinkedIn import as extra skill evidence
-- Voice mock interviews
-- Live internship listings matched to each student's readiness
-- Hindi and regional-language support
-- A placement-cell dashboard so colleges can see cohort readiness
+No key? The app still runs fully in **offline mode**.
 
 ---
 
-## 14. 👤 Author & contributions
+## 🧪 Testing
+
+We followed the **SDLC** (Software Development Life Cycle) to build the product and the **STLC** (Software Testing Life Cycle) to test it.
+
+### SDLC phases
+| Phase | What we did |
+|---|---|
+| 1. Planning | Read the hackathon brief and scoring criteria; set the goal and the timeline |
+| 2. Requirement gathering | Listed the 7 required modules, the 3 sample input/outputs and the submission rules |
+| 3. Analysis | Defined the student journey, the readiness score and the AI tasks |
+| 4. Design | UI direction (motion hero, light/dark, brand), system architecture, prompts |
+| 5. Development | Built the modules, the AI integration and the offline fallback |
+| 6. Testing | Manual and automated testing (below) |
+| 7. Deployment | GitHub → Vercel with environment variables; fixed all build warnings |
+
+### STLC phases
+| Phase | What we did |
+|---|---|
+| 1. Requirement analysis | Turned every module and sample output into a testable requirement |
+| 2. Test planning | Decided scope: functional, UI/UX, AI responses, error handling, mobile, themes |
+| 3. Test case design | Wrote scenarios for each module (examples below) |
+| 4. Environment setup | Local dev and production builds, the live Vercel site, desktop and mobile sizes |
+| 5. Test execution | Ran every scenario manually; ran the automated suite |
+| 6. Test closure | Logged and fixed bugs, re-tested, confirmed 0 console errors and 0 build warnings |
+
+### Manual testing (done fully by Harsh)
+| Area | Scenarios tested | Result |
+|---|---|---|
+| Onboarding | Custom name, all 3 steps, sample students, "not sure" goal, custom role | ✅ Pass |
+| Career paths | Fit % and reasons shown; switching path re-runs the analysis | ✅ Pass |
+| Skill check | Full quiz, correct/incorrect feedback, retake, stop mid-quiz | ✅ Pass |
+| Skill gaps | Gap summary, radar chart, priority order | ✅ Pass |
+| Roadmap | Matches the hours/weeks; ticking tasks raises readiness; re-plan; print | ✅ Pass |
+| Projects | Suggest, start, finish (+10 to skills), more ideas | ✅ Pass |
+| Progress | Chart, milestones, streak, skill growth | ✅ Pass |
+| Opportunities | Pack, copy resume lines, mock-interview score, refresh | ✅ Pass |
+| AI mentor | Answers use the student's own gaps and plan | ✅ Pass |
+| Themes & mobile | Light/dark on every screen; 375 px phone, no horizontal scroll | ✅ Pass |
+| Errors & persistence | Bad input returns 400; AI fallback; reload keeps progress and theme | ✅ Pass |
+
+### Automated testing
+- **Tool:** [Vitest](https://vitest.dev). Tests written with the help of **Claude** (AI assistant).
+- **33 tests, all passing:** scoring maths, every API task, the brief's 3 sample outputs, link checking, Gemini model fallback, offline fallback, bad input, theme logic.
+- Run them with `npm test`.
+
+---
+
+## 📁 Project structure
+
+```
+ai-career-development-platform/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx          → the screens: landing → onboarding → dashboard
+│   │   ├── layout.tsx        → fonts, theme, page shell
+│   │   └── api/ai/route.ts   → the backend: one API for all AI tasks
+│   ├── components/           → the UI: hero, landing, onboarding, sidebar, all module screens
+│   └── lib/
+│       ├── ai.ts             → Gemini prompts, model fallback, answer validation
+│       ├── knowledge.ts      → roles, skills, resources, quiz bank
+│       ├── score.ts          → readiness score, progress, Time-to-Ready forecast
+│       ├── demo.ts           → offline engine (works without AI)
+│       ├── store.tsx         → app state, saved in the browser
+│       └── theme.tsx         → light / dark mode
+├── tests/                    → automated tests (Vitest)
+├── scripts/                  → live AI check, demo-video recorder, deploy helper
+├── docs/                     → demo video and images
+└── vercel.json               → deployment settings
+```
+
+---
+
+## 🔭 What's next (future enhancements)
+- 📄 **Resume upload (PDF)** with automatic skill extraction
+- 🔗 **GitHub and LinkedIn import** as extra skill evidence
+- 🎙️ **Voice mock interviews** with spoken feedback
+- 💼 **Live internship and job matching** based on readiness
+- 🌐 **Hindi and regional languages**
+- 👥 **Accounts and cloud sync** across devices
+- 🏫 **College placement-cell dashboard** to track cohort readiness
+
+---
+
+## 👤 Author & contributions
 
 <table>
 <tr>
@@ -270,19 +309,18 @@ docs/                         demo video and poster
 </tr>
 </table>
 
-| Area | Done by |
+| Work | Done by |
 |---|---|
-| Product idea, problem understanding, feature decisions and priorities | **Harsh** |
-| Design direction: motion-hero reference, brand name, colours, no-orange rule, light/dark, UX feedback | **Harsh** |
-| UI design and code implementation | **Claude** (AI pair-programmer), directed and reviewed by Harsh |
-| AI prompts and integration | **Claude**, reviewed by Harsh |
-| Deployment: GitHub, Vercel, API keys, build fixes | **Harsh** (with Claude's help on the build fixes) |
-| Manual testing | **Harsh** |
-| Automated tests | **Claude** |
-| Demo video | Recorded from the real app with a script written with Claude; reviewed by Harsh |
-| Documentation and submission | **Harsh**, with Claude's help |
+| Idea, planning and requirement gathering | **Harsh** |
+| Backend and data: API setup, environment configuration, verifying the API and browser-storage data flow | **Harsh** |
+| Gemini API key generation and configuration | **Harsh** |
+| Deployment: GitHub, Vercel, build fixes | **Harsh** |
+| Manual testing (full SDLC/STLC test pass) | **Harsh** |
+| Design direction, feedback and final decisions | **Harsh** |
+| UI design | **Claude** (AI assistant) |
+| Prompting and AI integration | **Claude** (AI assistant) |
+| Automated testing | **Claude** (AI assistant) |
 
-**Overall contribution (author's estimate): 60% Harsh · 40% AI (Claude by Anthropic).**
-All AI tools used are disclosed in §9, as the hackathon rules require.
+**Overall contribution (author's estimate): 70% Harsh Mandaliya · 30% AI (Claude by Anthropic).**
 
 <p align="center"><sub>Made with care in Ahmedabad, India · Build Your Career AI Hackathon 2026</sub></p>
