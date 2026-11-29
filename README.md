@@ -59,4 +59,18 @@ No sign-up and no install. Works on desktop and mobile, in light and dark mode.
 
 ---
 
+## 3. ❓ The problem
+
+The tech industry changes fast, and most students prepare by guesswork. They collect scattered tutorials, follow generic roadmaps, and never know whether they're actually getting closer to a job. Every student is stuck on three questions:
+
+| # | The question | What students do today | What Harsh does |
+|---|---|---|---|
+| 1 | **Where do I stand?** | Self-rate ("Python 7/10"), which is unreliable | Estimates each skill **from evidence** in the profile, then **verifies it with an adaptive quiz** |
+| 2 | **What do I need?** | Copy a random "roadmap.sh" list | Shows what *their* target role requires, **ranked by how much each gap matters** |
+| 3 | **What do I do next?** | Binge courses with no plan | Gives **one next action** inside a week-by-week plan built around **their real hours** |
+
+**Harsh** (हर्ष, Hindi for "joy") answers all three and keeps adapting as the student grows, so career planning feels like progress, not stress.
+
+---
+
 <!-- more sections -->
