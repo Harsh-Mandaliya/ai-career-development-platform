@@ -139,4 +139,55 @@ All three scenarios are built in as one-click sample students, and **automated t
 
 ---
 
+## 7. ⚙️ How it works
+
+```mermaid
+flowchart LR
+  U[Student] --> UI[Next.js + React UI]
+  UI -- POST /api/ai --> API[API route<br/>analyze · quiz · roadmap · projects<br/>opportunities · evaluate · mentor]
+  API --> P{Provider}
+  P -- GEMINI_API_KEY --> G[Gemini Flash<br/>fallback chain]
+  P -- ANTHROPIC_API_KEY --> C[Claude]
+  P -- no key / error --> D[Offline engine]
+  API <--> KB[(Knowledge base<br/>9 roles · 30 skills<br/>resources · quiz bank)]
+  API -- validate · clamp · ground URLs --> UI
+  UI <--> LS[(Browser storage)]
+```
+
+**Each AI request:** build a prompt from the student's profile and the knowledge base → call Gemini (with model fallback and a time budget) → **validate on the server** (types, ranges, allowed skills, allowed URLs) → send it to the UI. If anything fails, the offline engine answers instead.
+
+| File | Responsibility |
+|---|---|
+| `src/lib/ai.ts` | Prompts, provider calls, model fallback, response validation |
+| `src/lib/score.ts` | Readiness = Σ importance × min(level / target, 1) ÷ Σ importance; quiz blending; progress; forecast; streaks |
+| `src/lib/knowledge.ts` | Roles, required skills, learning order, resources, quiz bank, platforms |
+| `src/lib/demo.ts` | Offline engine |
+| `src/lib/store.tsx` · `src/lib/theme.tsx` | App state and persistence · light/dark theme |
+
+## 8. 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Framework | Next.js 15.5 (App Router) · React 19 · TypeScript |
+| Styling | Tailwind CSS 4 · Oswald / DM Sans / JetBrains Mono · Lucide icons · light + dark themes |
+| Charts | Recharts 3 |
+| AI | Google Gemini API (free tier) · optional Anthropic Claude API |
+| Quality | Vitest (33 tests) · ESLint 10 · TypeScript strict |
+| Hosting | Vercel |
+
+## 9. 🤖 AI tools, APIs and third-party services used
+
+As the submission rules require, everything used is listed here:
+
+| Tool / service | How it is used |
+|---|---|
+| **Google Gemini API**: `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash` | Runtime AI for every module, the interview feedback and the mentor |
+| **Anthropic Claude API**: `claude-opus-5-5` (optional) | Alternative runtime provider if `ANTHROPIC_API_KEY` is set |
+| **Claude (Anthropic) via Claude Code** | AI pair-programmer during development (see §14) |
+| **Vercel** | Hosting and deployment |
+| **Linked learning resources** | CS50, Kaggle Learn, MDN, SQLBolt, Khan Academy, freeCodeCamp, react.dev, NeetCode and others (links only) |
+| **Open-source libraries** | Next.js, React, Tailwind CSS, Recharts, Lucide, Vitest, ESLint, Playwright (demo recording) |
+
+---
+
 <!-- more sections -->
