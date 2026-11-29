@@ -73,4 +73,19 @@ The tech industry changes fast, and most students prepare by guesswork. They col
 
 ---
 
+## 4. 🧩 Core modules: everything the brief asks for
+
+| # | Module | What the student gets | AI's role |
+|---|---|---|---|
+| 0 | **Onboarding** | 3-step profile: education, interests, skills/resume, goal ("not sure" is fine), weekly hours, timeline | n/a |
+| 1 | **Discover career paths** | Top-3 matches with a **fit %** and a reason written for them; browse all 9 roles and switch any time | Matches interests + skill evidence to a role catalogue |
+| 2 | **Assess skills** | An estimate for every skill with the evidence behind it, then an **adaptive quiz** (quiz counts 60%, estimate 40%) | Estimates levels; writes questions at the right difficulty |
+| 3 | **Skill-gap analysis** | Existing skills · skills to develop · identified gap · next step, plus a radar chart and a priority list | Gap analysis + transparent scoring |
+| 4 | **Personalised roadmap** | Phases in prerequisite order, sized to their hours and weeks, each with **tasks, milestones and free resources** | Plans the roadmap, grounded on curated resources |
+| 5 | **Practical projects** | Beginner / intermediate / advanced portfolio projects aimed at their gaps, with build steps | Recommends projects for their level and goal |
+| 6 | **Track progress** | Readiness over time, tasks done, milestones reached, streaks, skill growth | Deterministic scoring that updates live |
+| 7 | **Prepare for opportunities** | Readiness stage, weekly checklist, resume lines from their real profile, where to apply | Generates the pack from their data |
+
+---
+
 <!-- more sections -->
