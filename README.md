@@ -88,4 +88,24 @@ The tech industry changes fast, and most students prepare by guesswork. They col
 
 ---
 
+## 5. 🚀 Beyond the brief: what we added
+
+The brief invites ideas "beyond conventional career guidance". These are ours:
+
+| ✨ Feature | What it does | Why it matters |
+|---|---|---|
+| ⏱️ **Time-to-Ready simulator** | Drag a slider: *"If I study 5 / 10 / 20 hours a week, when will I be internship-ready, and when job-ready?"* Gives instant dates | Turns a vague goal into a deadline, and shows the real payoff of extra study time |
+| 🎤 **AI mock interviewer** | Asks role-specific questions; the student types an answer and gets a **score out of 10**, strengths, fixes and a model answer | Practice with feedback, not just a list of questions |
+| 💬 **Context-aware AI mentor** | A chat that already knows the student's readiness, gaps, roadmap and next task | Advice is about *them*, not generic tips |
+| 🔍 **Evidence-based skill levels** | Every level shows *why* ("Built a Python quiz app"); the quiz can raise or lower it | Fixes the self-rating problem |
+| 📈 **Live adaptivity** | Ticking tasks (+5/+8/+12) or finishing projects (+10) instantly updates skills, readiness, gaps, forecast and mentor advice; **Re-plan with my progress** rebuilds the roadmap | Recommendations evolve as the student grows |
+| 🔗 **No made-up links** | The AI may only cite URLs from a curated catalogue of free resources (CS50, Kaggle Learn, MDN, SQLBolt, Khan Academy, react.dev…); anything else is removed on the server | Every resource a student clicks is real and free |
+| 🛟 **AI that never breaks the demo** | Gemini models are tried in order (`gemini-3.5-flash-lite` → `gemini-flash-lite-latest` → `gemini-3.5-flash`). If all fail, an offline engine answers and the UI says so | Works even when the AI provider is busy |
+| 🇮🇳 **Built for Indian students** | Placement-focused roles, Indian platforms (Internshala, Unstop, Naukri) and India-relevant projects (crop-yield prediction, NCERT doubt solver, UPI apps) | Relevant from day one |
+| 🧭 **Career-compass motion hero** | A cinematic landing page: an orbiting dial of careers with a needle that swings to each match | A first impression judges and students remember |
+| 🌗 **Light & dark mode** | A toggle on every screen; the hero stays cinematic-dark; remembered; follows the system; no flash on load | Comfortable at any hour |
+| 🔒 **Private by default** | No login and no database; progress lives in the student's browser | Zero barrier to start |
+
+---
+
 <!-- more sections -->
