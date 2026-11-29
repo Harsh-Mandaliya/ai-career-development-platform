@@ -1,4 +1,4 @@
-<p align="center"><img src="public/icon.svg" width="64" alt="Harsh logo" /></p>
+<p align="center"><img src="src/app/icon.svg" width="64" alt="Harsh logo" /></p>
 
 <h1 align="center">Harsh: find your direction in tech</h1>
 
@@ -66,6 +66,7 @@ All three sample scenarios from the problem statement are built in as one-click 
 - **Adapts as you grow.** Ticking a task (learn +5, practice +8, project +12) or finishing a project (+10) updates skills, readiness, gaps, forecasts and the mentor's advice straight away. "Re-plan with my progress" rebuilds the roadmap from the current state.
 - **No made-up links.** The model may only use URLs from a curated catalogue of free resources (CS50, Kaggle Learn, MDN, SQLBolt, Khan Academy, react.dev…). Any other URL is removed on the server. This is covered by a test.
 - **Never breaks during a demo.** If no API key is set, or the AI call fails or hits a quota, a built-in offline engine answers every request and the UI says so.
+- **Light and dark mode.** A toggle on every screen. The hero stays cinematic and dark while the rest of the app switches. The choice is remembered, follows the system setting by default, and never flashes on load.
 - **Private by default.** No login and no database. Progress is saved in the browser's `localStorage`.
 
 ## Architecture
@@ -93,11 +94,12 @@ flowchart LR
 
 | Layer | Technology |
 |---|---|
-| Framework | Next.js 15 (App Router), React 19, TypeScript |
-| Styling | Tailwind CSS 4, Fraunces / DM Sans / JetBrains Mono (Google Fonts), Lucide icons |
+| Framework | Next.js 15.5 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4, Oswald / DM Sans / JetBrains Mono (Google Fonts), Lucide icons, light + dark themes |
 | Charts | Recharts |
 | AI | Google Gemini API (`gemini-2.5-flash`, free tier), or the Anthropic Claude API via `@anthropic-ai/sdk` |
-| Tests | Vitest (17 tests: scoring, API behaviour, the brief's examples, URL grounding, fallback) |
+| Tests | Vitest (32 tests: scoring, every API task, bad input, the brief's examples, URL grounding, AI fallback, theme logic) |
+| Quality | `npm run lint` and `tsc` clean, `npm audit`: 0 vulnerabilities |
 | Hosting | Vercel |
 
 ## AI tools, APIs and third-party services used

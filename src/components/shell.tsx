@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BarChart3, Briefcase, ClipboardCheck, Compass, Hammer, Home, LineChart, Map, MessageCircle, Pencil, Send, X } from "lucide-react";
 import { useApp, type Section } from "@/lib/store";
+import { ThemeToggle } from "@/lib/theme";
 import { Button, Logo, Ring } from "./ui";
 
 export const NAV: { id: Section; n: string; label: string; icon: typeof Home }[] = [
@@ -47,6 +48,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="mt-auto grid gap-3">
+          <ThemeToggle className="w-full justify-center" />
           <button onClick={() => setMentorOpen(true)} className="flex items-center gap-3 rounded-xl border border-line p-3 text-left transition hover:border-pine">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime text-night"><MessageCircle className="h-4 w-4" /></span>
             <span>
@@ -68,7 +70,10 @@ export function Shell({ children }: { children: ReactNode }) {
         <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur lg:hidden print:hidden">
           <div className="flex items-center justify-between px-4 py-3">
             <button onClick={() => actions.setScreen("landing")} aria-label="Home"><Logo size={26} /></button>
-            <span className="rounded-full border border-line bg-card px-2.5 py-1 font-mono text-xs">{score}% ready</span>
+            <div className="flex items-center gap-2">
+              <ThemeToggle className="!h-8 !px-2.5" />
+              <span className="rounded-full border border-line bg-card px-2.5 py-1 font-mono text-xs">{score}% ready</span>
+            </div>
           </div>
           <nav className="flex gap-1.5 overflow-x-auto px-4 pb-3">
             {NAV.map((n) => (
@@ -79,7 +84,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </nav>
         </header>
 
-        <main className="mx-auto max-w-[1080px] px-4 py-8 sm:px-8 lg:px-12 lg:py-12">
+        <main className="mx-auto max-w-[1080px] px-4 pb-28 pt-8 sm:px-8 lg:px-12 lg:py-12">
           {(note || error) && (
             <div className={`mb-6 flex items-start justify-between gap-3 rounded-xl border p-3 text-sm ${error ? "border-brick/30 bg-brick-soft text-brick" : "border-line bg-sand text-ink/80"}`}>
               <span>{error ? `Something went wrong: ${error}. Please try again.` : note}</span>

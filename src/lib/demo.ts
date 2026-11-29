@@ -89,7 +89,7 @@ export function demoRoadmap(p: Profile, skills: Skill[]): Roadmap {
 
   // Core skills go in prerequisite order (foundations first), like a teacher would plan it.
   // Nice-to-have skills are folded into the final, hands-on phase.
-  const core = (gaps.some((g) => g.importance >= 2) ? gaps.filter((g) => g.importance >= 2) : gaps.length ? gaps : skills).sort((a, b) => learningRank(a.name) - learningRank(b.name));
+  const core = (gaps.some((g) => g.importance >= 2) ? gaps.filter((g) => g.importance >= 2) : gaps.length ? gaps : skills).sort((a, b) => learningRank(a.name, roleName) - learningRank(b.name, roleName));
   const extra = gaps.filter((g) => g.importance < 2 && !core.includes(g));
   const learnPhases = phaseCount - 1;
   const chunks: Skill[][] = Array.from({ length: learnPhases }, (_, i) => core.slice(Math.floor((i * core.length) / learnPhases), Math.floor(((i + 1) * core.length) / learnPhases)));

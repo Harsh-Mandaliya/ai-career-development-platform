@@ -5,22 +5,73 @@
   --font-display: var(--font-oswald), "Arial Narrow", sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  --color-paper: #0a110e;
+  /* fixed colours (the hero is always dark) */
   --color-cream: #f4f1ea;
   --color-night: #0a110e;
-  --color-card: #101914;
-  --color-ink: #ecefe7;
-  --color-muted: #8e9a93;
-  --color-line: #223029;
-  --color-pine: #3f8a6b;
-  --color-pine-2: #7fd1a8;
-  --color-pine-soft: #132a20;
   --color-lime: #dcef6c;
-  --color-sky: #7fb0e6;
-  --color-sky-soft: #14202e;
-  --color-brick: #e8897c;
-  --color-brick-soft: #2a1713;
-  --color-sand: #141e19;
+  /* theme colours, switched by [data-theme] below */
+  --color-paper: var(--t-paper);
+  --color-card: var(--t-card);
+  --color-ink: var(--t-ink);
+  --color-muted: var(--t-muted);
+  --color-line: var(--t-line);
+  --color-pine: var(--t-pine);
+  --color-pine-2: var(--t-pine-2);
+  --color-pine-soft: var(--t-pine-soft);
+  --color-sky: var(--t-sky);
+  --color-sky-soft: var(--t-sky-soft);
+  --color-brick: var(--t-brick);
+  --color-brick-soft: var(--t-brick-soft);
+  --color-sand: var(--t-sand);
+}
+
+/* Dark: the cinematic hero look, used across the app */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --t-paper: #0a110e;
+  --t-card: #101914;
+  --t-ink: #ecefe7;
+  --t-muted: #8e9a93;
+  --t-line: #223029;
+  --t-pine: #3f8a6b;
+  --t-pine-2: #7fd1a8;
+  --t-pine-soft: #132a20;
+  --t-sky: #7fb0e6;
+  --t-sky-soft: #14202e;
+  --t-brick: #e8897c;
+  --t-brick-soft: #2a1713;
+  --t-sand: #141e19;
+  --track: rgba(236, 239, 231, 0.09);
+  --ring-good: #7fd1a8;
+  --ring-mid: #7fb0e6;
+  --ring-low: #e8897c;
+  --body-bg:
+    radial-gradient(70% 50% at 70% 0%, rgba(45, 107, 83, 0.22), transparent 70%),
+    radial-gradient(50% 40% at 0% 100%, rgba(59, 110, 168, 0.1), transparent 70%), #0a110e;
+}
+
+/* Light: calm paper and pine, for everything below the hero */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --t-paper: #f4f1ea;
+  --t-card: #ffffff;
+  --t-ink: #18211c;
+  --t-muted: #5f6b64;
+  --t-line: #e2ddd2;
+  --t-pine: #1f4b3a;
+  --t-pine-2: #2d6b53;
+  --t-pine-soft: #e5eee8;
+  --t-sky: #3b6ea8;
+  --t-sky-soft: #e8eff7;
+  --t-brick: #a8443a;
+  --t-brick-soft: #f6e7e4;
+  --t-sand: #efe8d8;
+  --track: #ebe6da;
+  --ring-good: #2d6b53;
+  --ring-mid: #3b6ea8;
+  --ring-low: #a8443a;
+  --body-bg: #f4f1ea;
 }
 
 html {
@@ -28,11 +79,9 @@ html {
 }
 
 body {
-  background:
-    radial-gradient(70% 50% at 70% 0%, rgba(45,107,83,.22), transparent 70%),
-    radial-gradient(50% 40% at 0% 100%, rgba(59,110,168,.10), transparent 70%),
-    var(--color-paper);
+  background: var(--body-bg);
   background-attachment: fixed;
+  transition: background-color 0.3s ease, color 0.3s ease;
   color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -62,6 +111,12 @@ body {
 /* key word accent, as in the hero */
 .mark {
   color: var(--color-lime);
+}
+/* in light mode lime text is too pale, so it becomes a highlighter stroke */
+:root[data-theme="light"] .mark {
+  color: inherit;
+  background: linear-gradient(104deg, transparent 0.6%, var(--color-lime) 2%, var(--color-lime) 97%, transparent 99%) 0 88% / 100% 42% no-repeat;
+  padding: 0 0.1em;
 }
 
 /* the hero's HUD corner brackets, reusable on any panel */
@@ -93,7 +148,7 @@ body {
 }
 
 .dots {
-  background-image: radial-gradient(rgb(236 239 231 / 0.06) 1px, transparent 1px);
+  background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 8%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 

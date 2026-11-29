@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Upload } from "lucide-react";
 import { ROLE_NAMES } from "@/lib/knowledge";
 import { EMPTY_PROFILE, useApp } from "@/lib/store";
 import type { Profile } from "@/lib/types";
+import { ThemeToggle } from "@/lib/theme";
 import { Button, Logo, field } from "./ui";
 
 // The first two samples mirror the organisers' example inputs, so judges can compare the output directly.
@@ -74,7 +75,10 @@ export function Onboarding() {
     <div className="min-h-screen">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
         <button onClick={() => actions.setScreen("landing")} aria-label="Home"><Logo /></button>
-        {s.analysis && <Button variant="ghost" size="sm" onClick={() => actions.setScreen("app")}>Back to dashboard</Button>}
+        <div className="flex items-center gap-2">
+          {s.analysis && <Button variant="ghost" size="sm" onClick={() => actions.setScreen("app")}>Back to dashboard</Button>}
+          <ThemeToggle />
+        </div>
       </header>
 
       <div className="mx-auto grid max-w-5xl gap-10 px-5 pb-20 pt-4 lg:grid-cols-[1fr_280px]">

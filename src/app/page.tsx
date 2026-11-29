@@ -6,6 +6,7 @@ import { OpportunitiesSection, ProgressSection, ProjectsSection, RoadmapSection 
 import { Shell } from "@/components/shell";
 import { Working } from "@/components/ui";
 import { AppProvider, useApp } from "@/lib/store";
+import { ThemeProvider } from "@/lib/theme";
 
 function App() {
   const { s, hydrated, progressLabel } = useApp();
@@ -34,8 +35,10 @@ function App() {
 
 export default function Home() {
   return (
-    <AppProvider>
-      <App />
-    </AppProvider>
+    <ThemeProvider>
+      <AppProvider>
+        <App />
+      </AppProvider>
+    </ThemeProvider>
   );
 }

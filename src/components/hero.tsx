@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { ThemeToggle } from "@/lib/theme";
 import { Logo } from "./ui";
 
 // The hero's centrepiece: a career compass. An orbiting dial of career paths,
@@ -60,7 +61,10 @@ export function Hero({ onStart, onSample, cta }: { onStart: () => void; onSample
           <a href="#modules" className="hover:text-cream">What you get</a>
           <button onClick={onSample} className="hover:text-cream">Sample student</button>
         </nav>
-        <button onClick={onStart} className="rounded-full bg-lime px-4 py-2 text-xs font-semibold text-night transition hover:brightness-95">{cta}</button>
+        <div className="flex items-center gap-2">
+          <ThemeToggle onDark />
+          <button onClick={onStart} className="rounded-full bg-lime px-4 py-2 text-xs font-semibold text-night transition hover:brightness-95">{cta}</button>
+        </div>
       </header>
 
       <div className="mx-auto grid min-h-[640px] max-w-7xl items-center gap-6 px-5 pb-20 pt-4 lg:min-h-[calc(100vh-76px)] lg:grid-cols-[1fr_1.05fr]">

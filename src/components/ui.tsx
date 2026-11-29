@@ -99,7 +99,7 @@ export function Empty({ icon, title, text, action }: { icon: ReactNode; title: s
 }
 
 export function ringColor(v: number) {
-  return v >= 80 ? "#7fd1a8" : v >= 60 ? "#7fb0e6" : "#e8897c";
+  return v >= 80 ? "var(--ring-good)" : v >= 60 ? "var(--ring-mid)" : "var(--ring-low)";
 }
 
 export function Ring({ value, size = 140, label, stroke = 10, light = false }: { value: number; size?: number; label?: string; stroke?: number; light?: boolean }) {
@@ -109,8 +109,8 @@ export function Ring({ value, size = 140, label, stroke = 10, light = false }: {
   return (
     <div className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={light ? "rgba(244,241,234,.15)" : "rgba(236,239,231,.08)"} strokeWidth={stroke} fill="none" />
-        <circle cx={size / 2} cy={size / 2} r={r} stroke={color} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c - (c * value) / 100} style={{ transition: "stroke-dashoffset 0.9s cubic-bezier(.2,.8,.2,1)" }} />
+        <circle cx={size / 2} cy={size / 2} r={r} strokeWidth={stroke} fill="none" style={{ stroke: light ? "rgba(244,241,234,.15)" : "var(--track)" }} />
+        <circle cx={size / 2} cy={size / 2} r={r} strokeWidth={stroke} fill="none" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={c - (c * value) / 100} style={{ stroke: color, transition: "stroke-dashoffset 0.9s cubic-bezier(.2,.8,.2,1), stroke 0.3s" }} />
       </svg>
       <div className="absolute text-center">
         <div className={`font-display font-medium leading-none ${light ? "text-cream" : "text-ink"}`} style={{ fontSize: size / 4.2 }}>
@@ -127,7 +127,7 @@ export function Meter({ value, target, thin = false }: { value: number; target?:
   const h = thin ? "h-1.5" : "h-2";
   const met = target !== undefined && value >= target;
   return (
-    <div className={`relative w-full rounded-full bg-[rgba(236,239,231,.08)] ${h}`}>
+    <div className={`relative w-full rounded-full bg-[var(--track)] ${h}`}>
       <div className={`${h} rounded-full transition-all duration-700 ${met ? "bg-pine-2" : "bg-sky"}`} style={{ width: `${Math.min(value, 100)}%` }} />
       {target !== undefined && <div className="absolute -top-[5px] h-[18px] w-0.5 bg-ink" style={{ left: `${target}%` }} title={`Target ${target}`} />}
     </div>
@@ -149,10 +149,10 @@ export function Working({ title, text }: { title: string; text?: string }) {
     <div className="flex flex-col items-center justify-center gap-5 py-24 text-center">
       <div className="relative h-16 w-16">
         <svg viewBox="0 0 64 64" className="h-16 w-16 animate-[spin_3s_linear_infinite]">
-          <circle cx="32" cy="32" r="28" fill="none" stroke="#26332d" strokeWidth="3" />
-          <path d="M32 4a28 28 0 0 1 28 28" fill="none" stroke="#dcef6c" strokeWidth="3" strokeLinecap="round" />
+          <circle cx="32" cy="32" r="28" fill="none" strokeWidth="3" style={{ stroke: "var(--track)" }} />
+          <path d="M32 4a28 28 0 0 1 28 28" fill="none" strokeWidth="3" strokeLinecap="round" style={{ stroke: "var(--ring-good)" }} />
         </svg>
-        <svg viewBox="0 0 32 32" className="absolute inset-4 h-8 w-8"><path d="M22 10 18 18 10 22 14 14Z" fill="#dcef6c" /></svg>
+        <svg viewBox="0 0 32 32" className="absolute inset-4 h-8 w-8"><path d="M22 10 18 18 10 22 14 14Z" style={{ fill: "var(--ring-good)" }} /></svg>
       </div>
       <p className="font-display text-2xl font-medium">{title}</p>
       <p className="max-w-sm text-sm text-muted">{text ?? "Reading your profile and working out your next steps…"}</p>

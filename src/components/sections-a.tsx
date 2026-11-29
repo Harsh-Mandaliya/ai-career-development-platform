@@ -5,6 +5,7 @@ import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Responsi
 import { ROLES, ROLE_NAMES, findRole, resourcesFor } from "@/lib/knowledge";
 import { forecastWeeks, INTERN_READY, JOB_READY, prioritizedGaps, stageOf } from "@/lib/score";
 import { useApp, type Section } from "@/lib/store";
+import { chartColors, useTheme } from "@/lib/theme";
 import type { QuizQuestion, Skill } from "@/lib/types";
 import { Button, Card, Empty, Meter, PageHead, Ring, Tag } from "./ui";
 
@@ -303,6 +304,7 @@ function Quiz({ questions, onFinish, onCancel }: { questions: QuizQuestion[]; on
 
 export function Gaps() {
   const { s, skills, actions } = useApp();
+  const cc = chartColors(useTheme().theme);
   const gaps = prioritizedGaps(skills);
   const existing = skills.filter((x) => x.level >= 35);
   const met = skills.filter((x) => x.level >= x.target);
@@ -328,11 +330,11 @@ export function Gaps() {
           <div className="mt-2 h-80">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radar} outerRadius="70%">
-                <PolarGrid stroke="#26332d" />
-                <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11, fill: "#8e9a93" }} />
+                <PolarGrid stroke={cc.grid} />
+                <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11, fill: cc.tick }} />
                 <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar name="Needed" dataKey="Needed" stroke="#ecefe7" strokeDasharray="4 3" fill="#ecefe7" fillOpacity={0.04} />
-                <Radar name="You" dataKey="You" stroke="#dcef6c" fill="#dcef6c" fillOpacity={0.25} />
+                <Radar name="Needed" dataKey="Needed" stroke={cc.target} strokeDasharray="4 3" fill={cc.target} fillOpacity={0.04} />
+                <Radar name="You" dataKey="You" stroke={cc.you} fill={cc.you} fillOpacity={0.28} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Tooltip />
               </RadarChart>

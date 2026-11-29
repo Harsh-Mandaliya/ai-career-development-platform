@@ -172,6 +172,7 @@ export interface RoleInfo {
   interests: string[]; // interest keywords used for offline career matching
   skills: { name: string; importance: Importance; target: number }[];
   projects: string[];
+  order?: string[]; // optional role-specific learning order (prerequisites first)
 }
 
 export const ROLES: Record<string, RoleInfo> = {
@@ -202,6 +203,7 @@ export const ROLES: Record<string, RoleInfo> = {
       { name: "Git & GitHub", importance: 2, target: 70 },
       { name: "Docker", importance: 1, target: 50 },
     ],
+    order: ["HTML & CSS", "JavaScript", "React", "Node.js", "REST APIs", "SQL", "Git & GitHub", "Docker"],
     projects: ["College canteen pre-order app", "Hostel complaint portal with auth", "Personal portfolio with blog CMS"],
   },
   "Data Analyst": {
@@ -447,7 +449,10 @@ export const LEARNING_ORDER = [
   "System Design", "UI Design Principles", "Figma", "UX Research", "Design Systems", "Security Fundamentals", "Git & GitHub",
 ];
 
-export const learningRank = (skill: string) => {
+export const learningRank = (skill: string, role?: string) => {
+  const custom = role ? ROLES[role]?.order : undefined;
+  const ci = custom ? custom.indexOf(skill) : -1;
+  if (ci >= 0) return ci;
   const i = LEARNING_ORDER.indexOf(skill);
   return i < 0 ? LEARNING_ORDER.length : i;
 };

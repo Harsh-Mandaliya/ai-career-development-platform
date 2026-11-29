@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Check, Copy, Flag, Hammer, Mic, Printer, Refr
 import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { INTERN_READY, JOB_READY, PROJECT_GAIN, TASK_GAIN, streak } from "@/lib/score";
 import { useApp } from "@/lib/store";
+import { chartColors, useTheme } from "@/lib/theme";
 import type { ProjectLevel } from "@/lib/types";
 import { Button, Card, Empty, Figure, Meter, PageHead, Tag, field } from "./ui";
 
@@ -175,6 +176,7 @@ export function ProjectsSection() {
 
 export function ProgressSection() {
   const { s, skills, score } = useApp();
+  const cc = chartColors(useTheme().theme);
   const tasks = s.roadmap?.phases.flatMap((p) => p.tasks) ?? [];
   const doneN = tasks.filter((t) => s.done[t.id]).length;
   const projDone = Object.values(s.projectStatus).filter((v) => v === "done").length;
@@ -201,14 +203,14 @@ export function ProgressSection() {
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chart} margin={{ left: -22, right: 8, top: 8 }}>
-                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#dcef6c" stopOpacity={0.25} /><stop offset="100%" stopColor="#dcef6c" stopOpacity={0} /></linearGradient></defs>
-                <CartesianGrid stroke="#1f2a25" vertical={false} />
-                <XAxis dataKey="i" tick={{ fontSize: 11, fill: "#8e9a93" }} tickLine={false} axisLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#8e9a93" }} tickLine={false} axisLine={false} />
-                <ReferenceLine y={JOB_READY} stroke="#7fd1a8" strokeDasharray="4 4" />
-                <ReferenceLine y={INTERN_READY} stroke="#7fb0e6" strokeDasharray="4 4" />
+                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={cc.you} stopOpacity={0.25} /><stop offset="100%" stopColor={cc.you} stopOpacity={0} /></linearGradient></defs>
+                <CartesianGrid stroke={cc.grid} vertical={false} />
+                <XAxis dataKey="i" tick={{ fontSize: 11, fill: cc.tick }} tickLine={false} axisLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: cc.tick }} tickLine={false} axisLine={false} />
+                <ReferenceLine y={JOB_READY} stroke={cc.job} strokeDasharray="4 4" />
+                <ReferenceLine y={INTERN_READY} stroke={cc.intern} strokeDasharray="4 4" />
                 <Tooltip formatter={(v) => [`${v}%`, "Readiness"]} labelFormatter={(_, p) => (p?.[0] ? `${p[0].payload.label} · ${p[0].payload.when}` : "")} />
-                <Area type="monotone" dataKey="readiness" stroke="#dcef6c" strokeWidth={2} fill="url(#g)" />
+                <Area type="monotone" dataKey="readiness" stroke={cc.you} strokeWidth={2} fill="url(#g)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
