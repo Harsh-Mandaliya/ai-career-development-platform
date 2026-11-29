@@ -36,7 +36,7 @@ async function overlay() {
     window.addEventListener("mouseup", () => c.classList.remove("down"), true);
   });
 }
-let mx = W / 2, my = H / 2;
+
 async function caption(step, text) {
   await overlay();
   await page.evaluate(([s, t]) => {
@@ -47,7 +47,7 @@ async function caption(step, text) {
 }
 async function moveTo(x, y, steps = 18) {
   await page.mouse.move(x, y, { steps });
-  mx = x; my = y;
+
 }
 async function click(locator, { pause = 350 } = {}) {
   await locator.scrollIntoViewIfNeeded();
