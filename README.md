@@ -108,4 +108,35 @@ The brief invites ideas "beyond conventional career guidance". These are ours:
 
 ---
 
+## 6. ✅ The brief's sample input → our output
+
+All three scenarios are built in as one-click sample students, and **automated tests check each one** (`tests/api.test.ts`).
+
+<table>
+<tr><th width="33%">Example 1 · Career path</th><th width="33%">Example 2 · Skill gap</th><th width="34%">Example 3 · Roadmap</th></tr>
+<tr valign="top">
+<td><b>Input:</b> B.Tech CSE 2nd yr · interests AI, problem solving · Python, basic maths · goal <i>not sure</i></td>
+<td><b>Input:</b> Full Stack Developer · HTML, CSS, JavaScript · beginner</td>
+<td><b>Input:</b> AI/ML Engineer · Python, basic maths · 10 h/week · 12 weeks</td>
+</tr>
+<tr valign="top">
+<td><b>Output:</b><br/>Paths: <b>AI/ML Engineer, Data Scientist</b><br/>Skills: Python, Statistics, Mathematics for ML, ML fundamentals<br/>Next: intro modules for both paths<br/>Action: a beginner AI project</td>
+<td><b>Output:</b><br/>Existing: frontend fundamentals<br/>To develop: React, Node.js, REST APIs, SQL, Git<br/>Gap: <b>backend + databases</b><br/>Next: a structured roadmap</td>
+<td><b>Output:</b><br/><b>Weeks 1–3</b> Python & maths<br/><b>Weeks 4–6</b> data analysis<br/><b>Weeks 7–9</b> machine learning<br/><b>Weeks 10–12</b> practical application<br/>…each with tasks and a milestone</td>
+</tr>
+</table>
+
+### How it meets the judging criteria
+
+| Criterion (weight) | Where you can see it |
+|---|---|
+| Problem understanding & relevance (15%) | §3: the three student questions; India-focused roles, platforms and projects |
+| Product functionality (25%) | §4: all 7 modules working end to end; live link; 33 tests |
+| AI integration & effectiveness (20%) | Every module uses Gemini; grounded links; validated responses; mentor and interviewer |
+| UI/UX (15%) | Motion hero, guided onboarding, one "do this next" action, light/dark, mobile-ready |
+| Innovation & originality (10%) | §5: Time-to-Ready, mock interviewer, evidence-based levels, live adaptivity |
+| Working demo (15%) | §2: 3:45 recording of the real app with live AI |
+
+---
+
 <!-- more sections -->
