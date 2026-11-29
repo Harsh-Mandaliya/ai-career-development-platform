@@ -326,5 +326,3 @@ ai-career-development-platform/
 | Automated testing | **Claude** (AI assistant) |
 
 **Overall contribution (author's estimate): 70% Harsh Mandaliya · 30% AI (Claude by Anthropic).**
-
-<p align="center"><sub>Made with care in Ahmedabad, India · Build Your Career AI Hackathon 2026</sub></p>
