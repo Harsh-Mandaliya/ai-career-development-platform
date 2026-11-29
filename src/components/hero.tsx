@@ -50,23 +50,23 @@ export function Hero({ onStart, onSample, cta }: { onStart: () => void; onSample
   const words = ["Find", "your", "direction."];
 
   return (
-    <section className="night relative isolate overflow-hidden text-paper" onMouseMove={onMove}>
+    <section className="night relative isolate overflow-hidden text-cream" onMouseMove={onMove}>
       <div className="night-dots pointer-events-none absolute inset-0 -z-10" />
 
       <header className="relative z-10 mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
         <Logo light />
-        <nav className="hidden items-center gap-8 font-mono text-[11px] uppercase tracking-[0.18em] text-paper/60 md:flex">
-          <a href="#how" className="hover:text-paper">How it works</a>
-          <a href="#modules" className="hover:text-paper">What you get</a>
-          <button onClick={onSample} className="hover:text-paper">Sample student</button>
+        <nav className="hidden items-center gap-8 font-mono text-[11px] uppercase tracking-[0.18em] text-cream/60 md:flex">
+          <a href="#how" className="hover:text-cream">How it works</a>
+          <a href="#modules" className="hover:text-cream">What you get</a>
+          <button onClick={onSample} className="hover:text-cream">Sample student</button>
         </nav>
-        <button onClick={onStart} className="rounded-full bg-lime px-4 py-2 text-xs font-semibold text-ink transition hover:brightness-95">{cta}</button>
+        <button onClick={onStart} className="rounded-full bg-lime px-4 py-2 text-xs font-semibold text-night transition hover:brightness-95">{cta}</button>
       </header>
 
       <div className="mx-auto grid min-h-[640px] max-w-7xl items-center gap-6 px-5 pb-20 pt-4 lg:min-h-[calc(100vh-76px)] lg:grid-cols-[1fr_1.05fr]">
         {/* Copy */}
         <div className="relative z-10">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-paper/50">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-cream/50">
             <span className="text-lime">01</span> &nbsp;—&nbsp; Your career compass
           </p>
           <h1 className="font-condensed mt-5 text-[64px] font-semibold uppercase leading-[0.9] sm:text-[96px] lg:text-[112px]">
@@ -76,24 +76,24 @@ export function Hero({ onStart, onSample, cta }: { onStart: () => void; onSample
               </span>
             ))}
           </h1>
-          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-paper/45">AI career companion · built for students</p>
-          <p className="rise mt-6 max-w-md text-[16px] leading-relaxed text-paper/70" style={{ animationDelay: "550ms" }}>
-            Not sure which tech career is yours? Disha reads your background, checks what you actually know, and plans your next weeks around the time you really have.
+          <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.2em] text-cream/45">AI career companion · built for students</p>
+          <p className="rise mt-6 max-w-md text-[16px] leading-relaxed text-cream/70" style={{ animationDelay: "550ms" }}>
+            Not sure which tech career is yours? Harsh reads your background, checks what you actually know, and plans your next weeks around the time you really have.
           </p>
           <div className="rise mt-6 flex flex-wrap gap-2" style={{ animationDelay: "650ms" }}>
             {["Discover", "Assess", "Plan", "Progress", "Prepare"].map((t) => (
-              <span key={t} className="rounded-full border border-paper/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-paper/60">{t}</span>
+              <span key={t} className="rounded-full border border-cream/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.15em] text-cream/60">{t}</span>
             ))}
           </div>
           <div className="rise mt-9 flex flex-wrap items-center gap-5" style={{ animationDelay: "750ms" }}>
             <div>
               <p className="font-condensed text-4xl font-semibold">FREE</p>
-              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-paper/45">no sign-up</p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.15em] text-cream/45">no sign-up</p>
             </div>
-            <button onClick={onStart} className="group inline-flex h-12 items-center gap-2 rounded-full bg-lime px-6 text-sm font-semibold text-ink transition hover:brightness-95">
+            <button onClick={onStart} className="group inline-flex h-12 items-center gap-2 rounded-full bg-lime px-6 text-sm font-semibold text-night transition hover:brightness-95">
               Build my plan <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
             </button>
-            <button onClick={onSample} className="inline-flex h-12 items-center rounded-full border border-paper/20 px-5 text-sm text-paper/85 transition hover:border-paper/50">Try a sample student</button>
+            <button onClick={onSample} className="inline-flex h-12 items-center rounded-full border border-cream/20 px-5 text-sm text-cream/85 transition hover:border-cream/50">Try a sample student</button>
           </div>
         </div>
 
@@ -115,20 +115,20 @@ export function Hero({ onStart, onSample, cta }: { onStart: () => void; onSample
           {/* Centre card with HUD brackets */}
           <div className="absolute left-1/2 top-1/2 w-[56%] transition-transform duration-300 ease-out" style={{ transform: `translate(calc(-50% + ${tilt.x * 10}px), calc(-50% + ${tilt.y * 10}px))` }}>
             <Brackets>
-              <div className="rounded-2xl border border-paper/10 bg-[#0d1713]/85 p-4 backdrop-blur-sm">
-                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-paper/45">Best match for Aarav</p>
+              <div className="rounded-2xl border border-cream/10 bg-[#0d1713]/85 p-4 backdrop-blur-sm">
+                <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-cream/45">Best match for Aarav</p>
                 <div key={m.role} className="rise">
                   <p className="font-condensed mt-1 text-2xl font-semibold uppercase leading-tight sm:text-[28px]">{m.role}</p>
                   <div className="mt-3 flex items-end justify-between">
                     <div>
                       <p className="font-condensed text-5xl font-semibold leading-none text-lime">{fit}<span className="text-2xl">%</span></p>
-                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-paper/45">fit score</p>
+                      <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.15em] text-cream/45">fit score</p>
                     </div>
                     <div className="flex flex-col items-end gap-1">
-                      {m.skills.map((s) => <span key={s} className="rounded-full bg-paper/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wide text-paper/75">{s}</span>)}
+                      {m.skills.map((s) => <span key={s} className="rounded-full bg-cream/10 px-2 py-0.5 font-mono text-[9px] uppercase tracking-wide text-cream/75">{s}</span>)}
                     </div>
                   </div>
-                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-paper/10"><div className="h-1 rounded-full bg-lime transition-all duration-700" style={{ width: `${fit}%` }} /></div>
+                  <div className="mt-3 h-1 overflow-hidden rounded-full bg-cream/10"><div className="h-1 rounded-full bg-lime transition-all duration-700" style={{ width: `${fit}%` }} /></div>
                 </div>
               </div>
             </Brackets>
@@ -136,7 +136,7 @@ export function Hero({ onStart, onSample, cta }: { onStart: () => void; onSample
 
           {/* Callout pill */}
           <div key={`c-${i}`} className="rise absolute bottom-[13%] right-[2%] hidden items-center gap-2 sm:flex">
-            <span className="h-px w-10 bg-paper/30" />
+            <span className="h-px w-10 bg-cream/30" />
             <span className="relative flex h-2.5 w-2.5"><span className="pulse-ring absolute inset-0 rounded-full bg-lime" /><span className="relative h-2.5 w-2.5 rounded-full bg-lime" /></span>
             <span className="rounded-full bg-sky px-3 py-1.5 text-[11px] font-medium text-white shadow-lg shadow-sky/30">Next: {m.next}</span>
           </div>
@@ -150,20 +150,20 @@ export function Hero({ onStart, onSample, cta }: { onStart: () => void; onSample
             { t: "Git", c: "left-[22%] bottom-[4%]", r: "9deg", d: "1.7s" },
           ].map((x) => (
             <span key={x.t} className={`absolute ${x.c} transition-transform duration-300 ease-out`} style={{ transform: `translate3d(${tilt.x * 22}px, ${tilt.y * 22}px, 0)` }}>
-              <span className="drift block rounded-md border border-paper/15 bg-paper/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-paper/70 backdrop-blur-sm" style={{ ["--r" as string]: x.r, animationDelay: x.d }}>{x.t}</span>
+              <span className="drift block rounded-md border border-cream/15 bg-cream/[0.06] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-cream/70 backdrop-blur-sm" style={{ ["--r" as string]: x.r, animationDelay: x.d }}>{x.t}</span>
             </span>
           ))}
 
           {/* Role selector dots */}
           <div className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 gap-2">
             {MATCHES.map((x, k) => (
-              <button key={x.role} onClick={() => { setI(k); setPaused(true); }} aria-label={x.role} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-lime" : "w-1.5 bg-paper/30 hover:bg-paper/60"}`} />
+              <button key={x.role} onClick={() => { setI(k); setPaused(true); }} aria-label={x.role} className={`h-1.5 rounded-full transition-all ${k === i ? "w-6 bg-lime" : "w-1.5 bg-cream/30 hover:bg-cream/60"}`} />
             ))}
           </div>
         </div>
       </div>
 
-      <a href="#problem" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-paper/40 hover:text-paper/70 md:flex">
+      <a href="#problem" className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-cream/40 hover:text-cream/70 md:flex">
         Scroll to explore <ArrowDown className="drift h-3.5 w-3.5" />
       </a>
     </section>

@@ -1,6 +1,6 @@
-<p align="center"><img src="public/icon.svg" width="64" alt="Disha logo" /></p>
+<p align="center"><img src="public/icon.svg" width="64" alt="Harsh logo" /></p>
 
-<h1 align="center">Disha: find your direction in tech</h1>
+<h1 align="center">Harsh: find your direction in tech</h1>
 
 <p align="center"><b>An AI career companion that helps students discover, plan and progress towards their dream technology career.</b><br/>
 Built for the <i>Build Your Career AI Hackathon</i> by UnsaidTalks Education × Unstop (29 Nov 2026).</p>
@@ -27,9 +27,9 @@ Students often learn from scattered resources and generic roadmaps without knowi
 2. **What do I need?** The skills my target role actually requires.
 3. **What do I do next?** A clear, personal plan I can follow.
 
-*Disha* (Hindi for "direction") answers all three, then keeps guiding the student as they grow.
+*Harsh* (हर्ष, Hindi for "joy") answers all three, then keeps guiding the student as they grow, so career planning feels less like stress and more like progress.
 
-## How a student uses Disha
+## How a student uses Harsh
 
 ```
 Onboarding  →  Career paths  →  Skill check  →  Skill gaps  →  Roadmap  →  Projects  →  Progress  →  Opportunities
@@ -37,7 +37,7 @@ Onboarding  →  Career paths  →  Skill check  →  Skill gaps  →  Roadmap  
                                             ↑______________ AI mentor chat available everywhere ______________↑
 ```
 
-| # | Module (from the brief) | What Disha does | Where AI is used |
+| # | Module (from the brief) | What Harsh does | Where AI is used |
 |---|---|---|---|
 | 0 | **User onboarding** | 3-step profile: education, interests, skills/resume, career goal ("not sure" allowed), weekly hours, timeline | n/a |
 | 1 | **Discover career paths** | Top-3 role matches with fit % and a reason written for *this* student; explore all 9 roles and switch at any time | LLM matches interests + skill evidence against a role catalogue |
@@ -54,7 +54,7 @@ Onboarding  →  Career paths  →  Skill check  →  Skill gaps  →  Roadmap  
 
 All three sample scenarios from the problem statement are built in as one-click sample students, and **automated tests check them** (`tests/api.test.ts`):
 
-| Brief example | Disha's output |
+| Brief example | Harsh's output |
 |---|---|
 | **1 · Career path:** B.Tech CSE 2nd yr, interests AI & problem solving, Python + basic maths, goal "not sure" | Paths: **AI/ML Engineer, Data Scientist** · Skills: Python, Mathematics for ML (linear algebra), Statistics, Machine Learning · Next step: introductory modules for both paths · Action: a beginner AI project |
 | **2 · Skill gap:** Full Stack, HTML/CSS/JS, beginner | Existing: HTML & CSS, JavaScript · To develop: React, Node.js (backend), REST APIs, SQL (databases), Git · Gap: backend + databases · Next: structured roadmap |

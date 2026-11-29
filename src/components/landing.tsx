@@ -23,7 +23,7 @@ export function Landing() {
     <div className="min-h-screen">
       <Hero onStart={start} onSample={() => actions.setScreen("onboarding")} cta={s.analysis ? "Open dashboard" : "Start now"} />
 
-      <div className="overflow-hidden border-b border-ink bg-ink py-3 text-paper/70">
+      <div className="overflow-hidden border-b border-night bg-night py-3 text-cream/70">
         <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em]">
           {Array.from({ length: 2 }).flatMap((_, r) =>
             ["9 career paths", "30 skills mapped", "Adaptive skill check", "Week-by-week roadmap", "Portfolio projects", "Mock interviews", "Works offline", "No sign-up"].map((t) => (
@@ -41,7 +41,7 @@ export function Landing() {
             ["What do I do next?", "One clear next action, inside a plan that fits your week."],
           ].map(([q, a], i) => (
             <Reveal key={q} delay={i * 120} className="py-10 md:px-8 first:md:pl-0 last:md:pr-0">
-              <p className="font-condensed text-6xl font-semibold text-pine/20">0{i + 1}</p>
+              <p className="font-condensed text-6xl font-semibold text-pine-2/20">0{i + 1}</p>
               <h3 className="font-display mt-2 text-2xl">{q}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{a}</p>
             </Reveal>
@@ -66,7 +66,7 @@ export function Landing() {
               return (
                 <Reveal key={t as string} delay={i * 110}>
                   <li className="flex gap-4">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pine/30 text-pine"><I className="h-[18px] w-[18px]" strokeWidth={1.75} /></span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pine/30 text-pine-2"><I className="h-[18px] w-[18px]" strokeWidth={1.75} /></span>
                     <div>
                       <h3 className="font-semibold"><span className="mr-2 font-mono text-xs text-muted">0{i + 1}</span>{t as string}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted">{d as string}</p>
@@ -80,18 +80,18 @@ export function Landing() {
         <Reveal delay={150}><Preview /></Reveal>
       </section>
 
-      <section id="modules" className="bg-pine py-20 text-paper">
+      <section id="modules" className="night relative overflow-hidden border-y border-line py-24 text-cream">
         <div className="mx-auto max-w-6xl px-5">
-          <p className="label !text-paper/60">What you get</p>
+          <p className="label !text-cream/60">What you get</p>
           <h2 className="font-display mt-3 max-w-2xl text-4xl">Seven tools that work together, plus one idea of our own.</h2>
           <div className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2">
             {MODULES.map((m, i) => (
               <Reveal key={m.n} delay={(i % 2) * 120}>
-                <div className="group flex gap-5 border-t border-paper/15 pt-6 transition hover:border-lime/60">
+                <div className="group flex gap-5 border-t border-cream/15 pt-6 transition hover:border-lime/60">
                   <span className="w-7 shrink-0 font-mono text-xs text-lime">{m.n}</span>
                   <div>
                     <h3 className="flex items-center gap-2 text-lg font-semibold"><m.icon className="h-4 w-4 text-lime transition group-hover:rotate-12" strokeWidth={1.75} />{m.t}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-paper/70">{m.d}</p>
+                    <p className="mt-1.5 text-sm leading-relaxed text-cream/70">{m.d}</p>
                   </div>
                 </div>
               </Reveal>
@@ -102,7 +102,7 @@ export function Landing() {
 
       <section className="mx-auto max-w-6xl px-5 py-20 text-center">
         <p className="font-display mx-auto max-w-3xl text-3xl leading-snug sm:text-4xl">
-          A degree is where you start. <span className="italic text-pine">What you build next</span> decides where you go.
+          A degree is where you start. <span className="italic text-pine-2">What you build next</span> decides where you go.
         </p>
         <Button size="lg" className="mt-8" onClick={start}>Find my direction <ArrowRight className="h-4 w-4" /></Button>
       </section>
@@ -140,13 +140,13 @@ function Preview() {
           {rows.map(([w, f], i) => (
             <div key={w} className={`flex items-center justify-between px-4 py-2.5 text-sm ${i ? "border-t border-line" : ""} ${i === 0 ? "bg-pine-soft" : ""}`}>
               <span className="font-mono text-xs text-muted">{w}</span>
-              <span className={i === 0 ? "font-medium text-pine" : ""}>{f}</span>
+              <span className={i === 0 ? "font-medium text-pine-2" : ""}>{f}</span>
             </div>
           ))}
         </div>
-        <div className="mt-4 flex items-start gap-3 rounded-xl bg-ink p-4 text-paper">
+        <div className="mt-4 flex items-start gap-3 rounded-xl bg-night p-4 text-cream">
           <span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-lime" />
-          <p className="text-sm"><span className="text-paper/60">Next:</span> 10 Python exercises on functions and loops, about 2 hours</p>
+          <p className="text-sm"><span className="text-cream/60">Next:</span> 10 Python exercises on functions and loops, about 2 hours</p>
         </div>
       </div>
     </div>

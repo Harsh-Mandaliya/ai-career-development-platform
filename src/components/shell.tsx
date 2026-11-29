@@ -37,10 +37,10 @@ export function Shell({ children }: { children: ReactNode }) {
           {NAV.map((n) => {
             const active = s.section === n.id;
             return (
-              <button key={n.id} onClick={() => actions.go(n.id)} className={`flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${active ? "bg-pine text-paper" : "text-ink/75 hover:bg-paper hover:text-ink"}`}>
+              <button key={n.id} onClick={() => actions.go(n.id)} className={`flex items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition ${active ? "bg-lime text-night" : "text-ink/70 hover:bg-cream/5 hover:text-ink"}`}>
                 <n.icon className="h-4 w-4" strokeWidth={1.75} />
                 <span className="flex-1">{n.label}</span>
-                {n.n && <span className={`font-mono text-[10px] ${active ? "text-paper/50" : "text-ink/30"}`}>{n.n}</span>}
+                {n.n && <span className={`font-mono text-[10px] ${active ? "text-night/50" : "text-ink/30"}`}>{n.n}</span>}
               </button>
             );
           })}
@@ -48,7 +48,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
         <div className="mt-auto grid gap-3">
           <button onClick={() => setMentorOpen(true)} className="flex items-center gap-3 rounded-xl border border-line p-3 text-left transition hover:border-pine">
-            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime text-ink"><MessageCircle className="h-4 w-4" /></span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-lime text-night"><MessageCircle className="h-4 w-4" /></span>
             <span>
               <span className="block text-sm font-semibold">Talk to your mentor</span>
               <span className="block text-xs text-muted">Knows your plan and progress</span>
@@ -56,7 +56,7 @@ export function Shell({ children }: { children: ReactNode }) {
           </button>
           <div className="flex items-center justify-between px-1 text-[11px] text-muted">
             <span className="flex items-center gap-1.5" title={online ? "Live AI responses" : "No API key found, so built-in offline mode is running"}>
-              <span className={`h-1.5 w-1.5 rounded-full ${online ? "bg-pine-2" : "bg-ink/30"}`} />
+              <span className={`h-1.5 w-1.5 rounded-full ${online ? "bg-pine-2" : "bg-cream/30"}`} />
               {online ? "AI engine on" : "Offline mode"}
             </span>
             <button onClick={() => actions.setScreen("onboarding")} className="flex items-center gap-1 hover:text-ink"><Pencil className="h-3 w-3" /> Edit profile</button>
@@ -65,14 +65,14 @@ export function Shell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="min-w-0">
-        <header className="sticky top-0 z-20 border-b border-line bg-paper/95 backdrop-blur lg:hidden print:hidden">
+        <header className="sticky top-0 z-20 border-b border-line bg-paper/90 backdrop-blur lg:hidden print:hidden">
           <div className="flex items-center justify-between px-4 py-3">
             <button onClick={() => actions.setScreen("landing")} aria-label="Home"><Logo size={26} /></button>
             <span className="rounded-full border border-line bg-card px-2.5 py-1 font-mono text-xs">{score}% ready</span>
           </div>
           <nav className="flex gap-1.5 overflow-x-auto px-4 pb-3">
             {NAV.map((n) => (
-              <button key={n.id} onClick={() => actions.go(n.id)} className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs ${s.section === n.id ? "border-pine bg-pine text-paper" : "border-line bg-card text-ink/70"}`}>
+              <button key={n.id} onClick={() => actions.go(n.id)} className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs ${s.section === n.id ? "border-lime bg-lime text-night" : "border-line bg-card text-ink/70"}`}>
                 <n.icon className="h-3.5 w-3.5" strokeWidth={1.75} />{n.label}
               </button>
             ))}
@@ -90,7 +90,7 @@ export function Shell({ children }: { children: ReactNode }) {
         </main>
       </div>
 
-      <button onClick={() => setMentorOpen(true)} className="fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-pine text-paper shadow-lg lg:hidden print:hidden" aria-label="Talk to your mentor">
+      <button onClick={() => setMentorOpen(true)} className="fixed bottom-5 right-5 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-pine text-cream shadow-lg lg:hidden print:hidden" aria-label="Talk to your mentor">
         <MessageCircle className="h-6 w-6" />
       </button>
       <Mentor open={mentorOpen} onClose={() => setMentorOpen(false)} />
@@ -114,7 +114,7 @@ function Mentor({ open, onClose }: { open: boolean; onClose: () => void }) {
 
   return (
     <div className={`fixed inset-0 z-40 print:hidden ${open ? "" : "pointer-events-none"}`}>
-      <div onClick={onClose} className={`absolute inset-0 bg-ink/30 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} />
+      <div onClick={onClose} className={`absolute inset-0 bg-night/70 transition-opacity ${open ? "opacity-100" : "opacity-0"}`} />
       <div className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-paper shadow-2xl transition-transform duration-300 ${open ? "translate-x-0" : "translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-line bg-card px-5 py-4">
           <div>
@@ -136,7 +136,7 @@ function Mentor({ open, onClose }: { open: boolean; onClose: () => void }) {
           )}
           {s.chat.map((m, i) => (
             <div key={i} className={`flex ${m.role === "user" ? "justify-end" : ""}`}>
-              <div className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-tr-sm bg-pine text-paper" : "rounded-tl-sm bg-card"}`}>{m.content}</div>
+              <div className={`max-w-[88%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed ${m.role === "user" ? "rounded-tr-sm bg-pine text-cream" : "rounded-tl-sm bg-card"}`}>{m.content}</div>
             </div>
           ))}
           {busy.mentor && <div className="w-fit rounded-2xl rounded-tl-sm bg-card px-4 py-2.5 text-sm text-muted">Thinking…</div>}

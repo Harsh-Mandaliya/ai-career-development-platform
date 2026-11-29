@@ -41,7 +41,7 @@ export function RoadmapSection() {
   if (!r)
     return (
       <>
-        <PageHead num="04" kicker="Personalised roadmap" title="A plan built around your week" intro="Tell Disha how much time you really have. The plan starts with foundations, adds projects as you go and ends with a finished portfolio piece." />
+        <PageHead num="04" kicker="Personalised roadmap" title="A plan built around your week" intro="Tell Harsh how much time you really have. The plan starts with foundations, adds projects as you go and ends with a finished portfolio piece." />
         <Card>{controls}</Card>
         {!s.quizTaken && <p className="mt-4 text-sm text-muted">Tip: do the skill check first so the plan is based on verified levels.</p>}
       </>
@@ -96,14 +96,14 @@ export function RoadmapSection() {
                           <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs">
                             <Tag tone={TYPE_TONE[t.type]}>{t.type}</Tag>
                             <span className="text-muted">{t.skill} +{TASK_GAIN[t.type]}</span>
-                            {t.resource && <a href={t.resource.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-pine hover:underline">{t.resource.title}<ArrowUpRight className="h-3 w-3" /></a>}
+                            {t.resource && <a href={t.resource.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-0.5 text-pine-2 hover:underline">{t.resource.title}<ArrowUpRight className="h-3 w-3" /></a>}
                           </div>
                         </div>
                       </label>
                     </li>
                   ))}
                 </ul>
-                <p className={`mt-3 flex items-start gap-2 text-sm ${complete ? "text-pine" : "text-muted"}`}>
+                <p className={`mt-3 flex items-start gap-2 text-sm ${complete ? "text-pine-2" : "text-muted"}`}>
                   <Flag className="mt-0.5 h-4 w-4 shrink-0" strokeWidth={1.75} /><span><b>Milestone{complete ? " reached" : ""}:</b> {ph.milestone}</span>
                 </p>
               </div>
@@ -114,7 +114,7 @@ export function RoadmapSection() {
 
       {r.capstone.title && (
         <Card tone="sand" className="mt-12 flex flex-wrap items-start gap-5">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pine text-paper"><Trophy className="h-5 w-5" strokeWidth={1.75} /></span>
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pine text-cream"><Trophy className="h-5 w-5" strokeWidth={1.75} /></span>
           <div className="min-w-0 flex-1">
             <p className="label">Capstone project</p>
             <p className="font-display mt-1 text-xl">{r.capstone.title}</p>
@@ -149,7 +149,7 @@ export function ProjectsSection() {
             <Card key={p.id} className={`flex flex-col ${st === "done" ? "!border-pine" : ""}`}>
               <div className="flex items-center justify-between">
                 <Tag tone={LEVEL_TONE[p.level]}>{p.level}</Tag>
-                {st && <span className={`text-xs ${st === "done" ? "text-pine" : "text-sky"}`}>{st === "done" ? "Completed" : "In progress"}</span>}
+                {st && <span className={`text-xs ${st === "done" ? "text-pine-2" : "text-sky"}`}>{st === "done" ? "Completed" : "In progress"}</span>}
               </div>
               <h3 className="font-display mt-4 text-xl leading-snug">{p.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
@@ -201,14 +201,14 @@ export function ProgressSection() {
           <div className="mt-4 h-64">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chart} margin={{ left: -22, right: 8, top: 8 }}>
-                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#2d6b53" stopOpacity={0.25} /><stop offset="100%" stopColor="#2d6b53" stopOpacity={0} /></linearGradient></defs>
-                <CartesianGrid stroke="#ebe6da" vertical={false} />
-                <XAxis dataKey="i" tick={{ fontSize: 11, fill: "#5f6b64" }} tickLine={false} axisLine={false} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#5f6b64" }} tickLine={false} axisLine={false} />
-                <ReferenceLine y={JOB_READY} stroke="#2d6b53" strokeDasharray="4 4" />
-                <ReferenceLine y={INTERN_READY} stroke="#3b6ea8" strokeDasharray="4 4" />
+                <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#dcef6c" stopOpacity={0.25} /><stop offset="100%" stopColor="#dcef6c" stopOpacity={0} /></linearGradient></defs>
+                <CartesianGrid stroke="#1f2a25" vertical={false} />
+                <XAxis dataKey="i" tick={{ fontSize: 11, fill: "#8e9a93" }} tickLine={false} axisLine={false} />
+                <YAxis domain={[0, 100]} tick={{ fontSize: 11, fill: "#8e9a93" }} tickLine={false} axisLine={false} />
+                <ReferenceLine y={JOB_READY} stroke="#7fd1a8" strokeDasharray="4 4" />
+                <ReferenceLine y={INTERN_READY} stroke="#7fb0e6" strokeDasharray="4 4" />
                 <Tooltip formatter={(v) => [`${v}%`, "Readiness"]} labelFormatter={(_, p) => (p?.[0] ? `${p[0].payload.label} · ${p[0].payload.when}` : "")} />
-                <Area type="monotone" dataKey="readiness" stroke="#1f4b3a" strokeWidth={2} fill="url(#g)" />
+                <Area type="monotone" dataKey="readiness" stroke="#dcef6c" strokeWidth={2} fill="url(#g)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -238,7 +238,7 @@ export function ProgressSection() {
               <ul className="mt-4 space-y-3">
                 {milestones.map((m, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm">
-                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${m.reached ? "border-pine bg-pine text-paper" : "border-line"}`}>{m.reached && <Check className="h-3 w-3" />}</span>
+                    <span className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${m.reached ? "border-pine bg-pine text-cream" : "border-line"}`}>{m.reached && <Check className="h-3 w-3" />}</span>
                     <span><span className="font-mono text-xs text-muted">{m.weeks}</span><br /><span className={m.reached ? "" : "text-muted"}>{m.milestone}</span></span>
                   </li>
                 ))}
@@ -282,13 +282,13 @@ export function OpportunitiesSection() {
     <>
       <PageHead num="07" kicker="Prepare for opportunities" title="Your preparation pack" actions={<Button variant="outline" loading={busy.opportunities} onClick={actions.generateOpportunities}><RefreshCw className="h-4 w-4" /> Refresh</Button>} />
       <Card tone="pine">
-        <div className="flex flex-wrap items-center gap-3"><Tag tone="lime">{o.stage}</Tag><span className="font-mono text-xs text-paper/60">readiness {score}%</span></div>
+        <div className="flex flex-wrap items-center gap-3"><Tag tone="lime">{o.stage}</Tag><span className="font-mono text-xs text-cream/60">readiness {score}%</span></div>
         <p className="font-display mt-4 max-w-3xl text-2xl leading-snug">{o.verdict}</p>
         <div className="mt-6 grid grid-cols-3 gap-1">
           {stages.map(([n, from]) => (
             <div key={n}>
-              <div className={`h-1.5 rounded-full ${score >= from ? "bg-lime" : "bg-paper/15"}`} />
-              <p className="mt-1.5 text-[11px] text-paper/60">{n} · {from}%+</p>
+              <div className={`h-1.5 rounded-full ${score >= from ? "bg-lime" : "bg-cream/15"}`} />
+              <p className="mt-1.5 text-[11px] text-cream/60">{n} · {from}%+</p>
             </div>
           ))}
         </div>
@@ -310,7 +310,7 @@ export function OpportunitiesSection() {
               {o.resumeBullets.map((b, i) => (
                 <li key={i} className="flex items-start gap-3 rounded-lg bg-paper p-3 text-sm leading-relaxed">
                   <span className="flex-1">{b}</span>
-                  <button onClick={() => { navigator.clipboard?.writeText(b); setCopied(i); setTimeout(() => setCopied(null), 1200); }} className="shrink-0 text-muted hover:text-ink" aria-label="Copy">{copied === i ? <Check className="h-4 w-4 text-pine" /> : <Copy className="h-4 w-4" />}</button>
+                  <button onClick={() => { navigator.clipboard?.writeText(b); setCopied(i); setTimeout(() => setCopied(null), 1200); }} className="shrink-0 text-muted hover:text-ink" aria-label="Copy">{copied === i ? <Check className="h-4 w-4 text-pine-2" /> : <Copy className="h-4 w-4" />}</button>
                 </li>
               ))}
             </ul>
@@ -319,7 +319,7 @@ export function OpportunitiesSection() {
             <p className="label">Where to apply</p>
             <ul className="mt-3 divide-y divide-line">
               {o.platforms.map((p) => (
-                <li key={p.url}><a href={p.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 py-2.5 hover:text-pine"><span><span className="text-sm font-medium">{p.name}</span><span className="block text-xs text-muted">{p.why}</span></span><ArrowUpRight className="h-4 w-4 shrink-0" /></a></li>
+                <li key={p.url}><a href={p.url} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 py-2.5 hover:text-pine-2"><span><span className="text-sm font-medium">{p.name}</span><span className="block text-xs text-muted">{p.why}</span></span><ArrowUpRight className="h-4 w-4 shrink-0" /></a></li>
               ))}
             </ul>
           </Card>
@@ -344,7 +344,7 @@ export function OpportunitiesSection() {
                 <div className="rise mt-5 grid gap-5 border-t border-line pt-5 md:grid-cols-[90px_1fr]">
                   <div><p className="font-display text-4xl">{fb.score}<span className="text-lg text-muted">/10</span></p></div>
                   <div className="space-y-2 text-sm leading-relaxed">
-                    {fb.strengths.length > 0 && <p><b className="text-pine">Worked well:</b> {fb.strengths.join("; ")}</p>}
+                    {fb.strengths.length > 0 && <p><b className="text-pine-2">Worked well:</b> {fb.strengths.join("; ")}</p>}
                     {fb.improve.length > 0 && <p><b className="text-brick">Improve:</b> {fb.improve.join("; ")}</p>}
                     <details className="rounded-lg bg-paper p-3"><summary className="cursor-pointer font-medium">See a stronger answer</summary><p className="mt-2 whitespace-pre-wrap text-muted">{fb.betterAnswer}</p></details>
                   </div>

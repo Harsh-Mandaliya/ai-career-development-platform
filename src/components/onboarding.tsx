@@ -93,9 +93,9 @@ export function Onboarding() {
             {step === 2 && "Where would you like to end up?"}
           </h1>
           <p className="mt-2 text-muted">
-            {step === 0 && "This helps Disha suggest careers you'd actually enjoy, not just ones that are trending."}
-            {step === 1 && "Be honest, even \"beginner\" is useful. Disha only uses what you write here as evidence."}
-            {step === 2 && "Not sure yet? That's normal. Pick “suggest for me” and Disha will compare paths for you."}
+            {step === 0 && "This helps Harsh suggest careers you'd actually enjoy, not just ones that are trending."}
+            {step === 1 && "Be honest, even \"beginner\" is useful. Harsh only uses what you write here as evidence."}
+            {step === 2 && "Not sure yet? That's normal. Pick “suggest for me” and Harsh will compare paths for you."}
           </p>
           {error && <p className="mt-4 rounded-xl bg-brick-soft p-3 text-sm text-brick">Something went wrong: {error}</p>}
 
@@ -132,7 +132,7 @@ export function Onboarding() {
                 {mode === CUSTOM && <input className={field} value={ROLE_NAMES.includes(p.targetRole) ? "" : p.targetRole} onChange={(e) => set("targetRole", e.target.value)} placeholder="e.g. Game Developer" />}
                 <div className="grid gap-6 sm:grid-cols-2">
                   <label className="grid gap-3 text-sm font-medium">
-                    <span className="flex justify-between">Hours you can really study each week <span className="font-mono text-pine">{p.hoursPerWeek}h</span></span>
+                    <span className="flex justify-between">Hours you can really study each week <span className="font-mono text-pine-2">{p.hoursPerWeek}h</span></span>
                     <input type="range" min={2} max={30} value={p.hoursPerWeek} onChange={(e) => set("hoursPerWeek", +e.target.value)} />
                   </label>
                   <label className="grid gap-2 text-sm font-medium">
@@ -161,7 +161,7 @@ export function Onboarding() {
           <div className="mt-4 grid gap-3">
             {SAMPLES.map((x) => (
               <button key={x.who} onClick={() => loadSample(x.profile)} className="group rounded-xl border border-line bg-card p-4 text-left transition hover:border-pine">
-                <p className="text-xs text-pine">{x.tag}</p>
+                <p className="text-xs text-pine-2">{x.tag}</p>
                 <p className="mt-0.5 font-medium">{x.who}</p>
                 <p className="mt-1 line-clamp-2 text-xs text-muted">{x.profile.interests}</p>
               </button>

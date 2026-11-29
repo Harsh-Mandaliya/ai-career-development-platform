@@ -16,11 +16,11 @@ const roleSkills = (r: string) => ROLES[findRole(r) ?? ""]?.skills.map((x) => x.
 function Report({ rows, title }: { title: string; rows: [string, React.ReactNode][] }) {
   return (
     <Card tone="pine" className="mb-8">
-      <p className="label !text-paper/60">{title}</p>
-      <dl className="mt-4 divide-y divide-paper/10">
+      <p className="label !text-cream/60">{title}</p>
+      <dl className="mt-4 divide-y divide-cream/10">
         {rows.map(([k, v]) => (
           <div key={k} className="grid gap-1 py-3 sm:grid-cols-[190px_1fr] sm:gap-6">
-            <dt className="text-sm text-paper/60">{k}</dt>
+            <dt className="text-sm text-cream/60">{k}</dt>
             <dd className="text-[15px]">{v}</dd>
           </div>
         ))}
@@ -95,7 +95,7 @@ export function Overview() {
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-card">
         {journey.map((j, i) => (
           <button key={j.n} onClick={() => actions.go(j.go)} className={`group flex w-full items-center gap-4 px-5 py-4 text-left transition hover:bg-paper ${i ? "border-t border-line" : ""}`}>
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs ${j.done ? "border-pine bg-pine text-paper" : j === nextStep ? "border-pine text-pine" : "border-line text-muted"}`}>{j.done ? <Check className="h-3.5 w-3.5" /> : j.n}</span>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border text-xs ${j.done ? "border-pine bg-pine text-cream" : j === nextStep ? "border-pine text-pine-2" : "border-line text-muted"}`}>{j.done ? <Check className="h-3.5 w-3.5" /> : j.n}</span>
             <span className="w-40 shrink-0 font-medium">{j.t}</span>
             <span className="hidden flex-1 truncate text-sm text-muted sm:block">{j.d}</span>
             {j === nextStep && <Tag tone="lime">Up next</Tag>}
@@ -108,7 +108,7 @@ export function Overview() {
         <div className="mt-10">
           <h2 className="font-display text-2xl">What you already have going for you</h2>
           <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-            {s.analysis.strengths.map((x, i) => <li key={i} className="flex gap-3 rounded-xl border border-line bg-card p-4 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-pine" />{x}</li>)}
+            {s.analysis.strengths.map((x, i) => <li key={i} className="flex gap-3 rounded-xl border border-line bg-card p-4 text-sm"><Check className="mt-0.5 h-4 w-4 shrink-0 text-pine-2" />{x}</li>)}
           </ul>
         </div>
       )}
@@ -186,7 +186,7 @@ export function Careers() {
           <div key={r} className={`grid items-center gap-2 px-5 py-4 sm:grid-cols-[220px_1fr_auto] sm:gap-6 ${i ? "border-t border-line" : ""}`}>
             <p className="font-medium">{r}</p>
             <p className="text-sm text-muted">{ROLES[r].description}</p>
-            {r === s.profile.targetRole ? <Tag tone="pine">Current goal</Tag> : <button onClick={() => actions.changeRole(r)} className="inline-flex items-center gap-1 justify-self-start text-sm text-pine hover:underline">Explore <ArrowRight className="h-3.5 w-3.5" /></button>}
+            {r === s.profile.targetRole ? <Tag tone="pine">Current goal</Tag> : <button onClick={() => actions.changeRole(r)} className="inline-flex items-center gap-1 justify-self-start text-sm text-pine-2 hover:underline">Explore <ArrowRight className="h-3.5 w-3.5" /></button>}
           </div>
         ))}
       </div>
@@ -204,7 +204,7 @@ export function Assessment() {
   if (!s.quizTaken)
     return (
       <>
-        <PageHead num="02" kicker="Assess your skills" title="Let's check where you really are" intro="Disha has estimated your level from your profile. A short quiz now confirms or corrects that, because people tend to over- or under-rate themselves." />
+        <PageHead num="02" kicker="Assess your skills" title="Let's check where you really are" intro="Harsh has estimated your level from your profile. A short quiz now confirms or corrects that, because people tend to over- or under-rate themselves." />
         <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr]">
           <Card>
             <ol className="space-y-5">
@@ -214,7 +214,7 @@ export function Assessment() {
                 ["Evidence wins", "Your quiz result counts for 60% of the final level and the estimate for 40%."],
               ].map(([t, d], i) => (
                 <li key={t} className="flex gap-4">
-                  <span className="font-display text-2xl text-pine/40">{i + 1}</span>
+                  <span className="font-display text-2xl text-pine-2/40">{i + 1}</span>
                   <div><p className="font-medium">{t}</p><p className="text-sm text-muted">{d}</p></div>
                 </li>
               ))}
@@ -278,7 +278,7 @@ function Quiz({ questions, onFinish, onCancel }: { questions: QuizQuestion[]; on
         <button onClick={onCancel} className="flex items-center gap-1 text-xs text-muted hover:text-ink"><X className="h-3.5 w-3.5" /> Stop</button>
       </div>
       <div className="mt-3 flex gap-1">
-        {questions.map((x, k) => <span key={x.id} className={`h-1 flex-1 rounded-full ${k < i || (k === i && answered) ? (answers[x.id] === x.answer ? "bg-pine-2" : "bg-brick") : k === i ? "bg-ink/30" : "bg-line"}`} />)}
+        {questions.map((x, k) => <span key={x.id} className={`h-1 flex-1 rounded-full ${k < i || (k === i && answered) ? (answers[x.id] === x.answer ? "bg-pine-2" : "bg-brick") : k === i ? "bg-night/70" : "bg-line"}`} />)}
       </div>
       <h2 className="font-display mt-8 text-[28px] leading-snug">{q.question}</h2>
       <div className="mt-6 grid gap-2.5">
@@ -328,11 +328,11 @@ export function Gaps() {
           <div className="mt-2 h-80">
             <ResponsiveContainer width="100%" height="100%">
               <RadarChart data={radar} outerRadius="70%">
-                <PolarGrid stroke="#e2ddd2" />
-                <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11, fill: "#5f6b64" }} />
+                <PolarGrid stroke="#26332d" />
+                <PolarAngleAxis dataKey="skill" tick={{ fontSize: 11, fill: "#8e9a93" }} />
                 <PolarRadiusAxis domain={[0, 100]} tick={false} axisLine={false} />
-                <Radar name="Needed" dataKey="Needed" stroke="#18211c" strokeDasharray="4 3" fill="#18211c" fillOpacity={0.04} />
-                <Radar name="You" dataKey="You" stroke="#2d6b53" fill="#2d6b53" fillOpacity={0.35} />
+                <Radar name="Needed" dataKey="Needed" stroke="#ecefe7" strokeDasharray="4 3" fill="#ecefe7" fillOpacity={0.04} />
+                <Radar name="You" dataKey="You" stroke="#dcef6c" fill="#dcef6c" fillOpacity={0.25} />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Tooltip />
               </RadarChart>
@@ -347,7 +347,7 @@ export function Gaps() {
               return (
                 <div key={g.name}>
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-medium">{g.gap ? <span className="mr-2 font-mono text-xs text-muted">{i + 1}</span> : <Check className="mr-2 inline h-3.5 w-3.5 text-pine" />}{g.name}</span>
+                    <span className="text-sm font-medium">{g.gap ? <span className="mr-2 font-mono text-xs text-muted">{i + 1}</span> : <Check className="mr-2 inline h-3.5 w-3.5 text-pine-2" />}{g.name}</span>
                     <span className="flex items-center gap-2">
                       <Tag tone={IMPORTANCE[g.importance].tone}>{IMPORTANCE[g.importance].label}</Tag>
                       <span className="font-mono text-xs text-muted">{g.level}/{g.target}</span>
@@ -356,7 +356,7 @@ export function Gaps() {
                   <Meter value={g.level} target={g.target} />
                   <p className="mt-1.5 text-xs text-muted">
                     {g.evidence}
-                    {g.gap > 0 && res && <> · <a className="text-pine hover:underline" href={res.url} target="_blank" rel="noreferrer">{res.title}</a></>}
+                    {g.gap > 0 && res && <> · <a className="text-pine-2 hover:underline" href={res.url} target="_blank" rel="noreferrer">{res.title}</a></>}
                   </p>
                 </div>
               );
