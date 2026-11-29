@@ -48,6 +48,8 @@ No sign-up and no install. Works on desktop and mobile.
 
 ## ❓ The problem and what we solve
 
+> **Problem statement:** provided by the **Build Your Career AI Hackathon** (UnsaidTalks Education × Unstop): *build an AI-powered career development platform that helps students discover, plan and progress towards their desired technology careers.*
+
 Students learn from scattered tutorials and generic roadmaps without knowing whether they're making progress. Harsh answers the three questions every student has:
 
 | Question | The problem today | What Harsh does |
@@ -311,7 +313,9 @@ ai-career-development-platform/
 
 | Work | Done by |
 |---|---|
-| Idea, planning and requirement gathering | **Harsh** |
+| Problem statement | **Hackathon**: UnsaidTalks Education × Unstop |
+| Problem understanding and thinking bigger: turning the brief into a product vision, plus the extra features | **Harsh** |
+| Planning and requirement gathering | **Harsh** |
 | Backend and data: API setup, environment configuration, verifying the API and browser-storage data flow | **Harsh** |
 | Gemini API key generation and configuration | **Harsh** |
 | Deployment: GitHub, Vercel, build fixes | **Harsh** |
