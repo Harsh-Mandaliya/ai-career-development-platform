@@ -190,4 +190,56 @@ As the submission rules require, everything used is listed here:
 
 ---
 
+## 10. 💻 Run it locally
+
+```bash
+git clone https://github.com/Harsh-Mandaliya/ai-career-development-platform.git
+cd ai-career-development-platform
+npm install
+cp .env.example .env.local      # add GEMINI_API_KEY (free: https://aistudio.google.com/apikey)
+npm run dev                     # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm test` | Runs the 33 automated tests |
+| `npm run lint` | ESLint 10 (Next.js core-web-vitals, React hooks, TypeScript) |
+| `node scripts/live-check.mjs http://localhost:3000` | Calls every AI task against the live model and prints the results |
+| `node scripts/record-demo.mjs` | Re-records the demo video from the running app |
+
+No API key? The app still runs fully in **offline mode**.
+
+**Deploy on Vercel:** import the repo at [vercel.com/new](https://vercel.com/new) → add `GEMINI_API_KEY` under *Settings → Environment Variables* → Deploy. `vercel.json` already sets a clean install command.
+
+## 11. 🧪 Testing & quality
+
+### Automated: 33 tests, all passing (Vitest)
+- Scoring maths, quiz blending, progress gains, forecast, streaks
+- Every API task end to end: analyze, quiz, roadmap, projects, opportunities, evaluate, mentor
+- The brief's three sample scenarios
+- Grounding (made-up links removed), Gemini model fallback, offline fallback
+- Bad input: invalid JSON, missing task or payload → `400`, never `500`
+- Theme start-up: saved choice, system preference, invalid values
+
+### Manual testing (by Harsh)
+- [x] Full journey in **dark** and **light** mode, on the production build and the live site
+- [x] Custom name shows on the dashboard and sidebar
+- [x] "Not sure" goal → AI picks a role; switching paths re-runs the analysis
+- [x] Quiz → verified levels; retake; stop mid-quiz
+- [x] Roadmap: create, tick tasks (readiness rises), re-plan, print to PDF
+- [x] Projects: suggest, start, finish (+10 to skills), more ideas
+- [x] Opportunities: pack, copy resume lines, mock-interview feedback, refresh
+- [x] Mentor chat; reload keeps progress and theme
+- [x] Mobile (375 px): no horizontal scroll; menus and toggles work
+
+### Build health
+| Check | Result |
+|---|---|
+| Vercel build log | **0 warnings** (deprecated packages upgraded, install scripts approved, install command cleaned) |
+| `npm audit` | **0 vulnerabilities** |
+| TypeScript · ESLint | Clean |
+| Browser console / network | 0 errors · no failed requests |
+
+---
+
 <!-- more sections -->
