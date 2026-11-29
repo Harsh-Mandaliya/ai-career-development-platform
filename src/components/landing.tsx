@@ -1,6 +1,7 @@
 "use client";
 import { ArrowRight, BarChart3, Briefcase, ClipboardCheck, Compass, Hammer, LineChart, Map, Timer, UserRound } from "lucide-react";
 import { useApp } from "@/lib/store";
+import { Hero, Reveal } from "./hero";
 import { Button, Logo, Ring } from "./ui";
 
 export const MODULES = [
@@ -20,75 +21,63 @@ export function Landing() {
 
   return (
     <div className="min-h-screen">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <Logo />
-        <nav className="hidden items-center gap-7 text-sm text-muted md:flex">
-          <a href="#how" className="hover:text-ink">How it works</a>
-          <a href="#modules" className="hover:text-ink">What you get</a>
-        </nav>
-        <Button size="sm" onClick={start}>{s.analysis ? "Open dashboard" : "Start now"}</Button>
-      </header>
+      <Hero onStart={start} onSample={() => actions.setScreen("onboarding")} cta={s.analysis ? "Open dashboard" : "Start now"} />
 
-      <section className="mx-auto grid max-w-6xl items-center gap-12 px-5 pb-20 pt-10 lg:grid-cols-[1.1fr_1fr] lg:pt-16">
-        <div className="rise">
-          <p className="label">For students who aren&apos;t sure yet</p>
-          <h1 className="font-display mt-5 text-[44px] font-normal leading-[1.04] sm:text-[64px]">
-            Know where you stand. <br className="hidden sm:block" />
-            Then do the <span className="mark italic">next right thing.</span>
-          </h1>
-          <p className="mt-6 max-w-lg text-[17px] leading-relaxed text-muted">
-            Disha reads your background, checks what you actually know, and turns that into a plan you can follow week by week, from your first project to your first interview.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button size="lg" onClick={start}>
-              {s.analysis ? "Continue where I left off" : "Build my plan"} <ArrowRight className="h-4 w-4" />
-            </Button>
-            <Button size="lg" variant="outline" onClick={() => actions.setScreen("onboarding")}>See a sample student</Button>
-          </div>
-          <p className="mt-5 text-xs text-muted">Free. No sign-up. Your data stays in your browser.</p>
+      <div className="overflow-hidden border-b border-ink bg-ink py-3 text-paper/70">
+        <div className="flex w-max animate-[marquee_40s_linear_infinite] gap-10 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em]">
+          {Array.from({ length: 2 }).flatMap((_, r) =>
+            ["9 career paths", "30 skills mapped", "Adaptive skill check", "Week-by-week roadmap", "Portfolio projects", "Mock interviews", "Works offline", "No sign-up"].map((t) => (
+              <span key={`${r}-${t}`} className="flex items-center gap-10">{t}<span className="text-lime">✕</span></span>
+            )),
+          )}
         </div>
-        <Preview />
-      </section>
+      </div>
 
-      <section className="border-y border-line bg-card">
+      <section id="problem" className="border-b border-line bg-card">
         <div className="mx-auto grid max-w-6xl divide-y divide-line px-5 md:grid-cols-3 md:divide-x md:divide-y-0">
           {[
             ["Where do I stand?", "An honest picture of your skills today, backed by evidence instead of self-rating."],
             ["What do I need?", "The skills your target role really asks for, and how far you are from each."],
             ["What do I do next?", "One clear next action, inside a plan that fits your week."],
           ].map(([q, a], i) => (
-            <div key={q} className="py-8 md:px-8 first:md:pl-0 last:md:pr-0">
-              <p className="font-display text-5xl font-light text-pine/30">{i + 1}</p>
+            <Reveal key={q} delay={i * 120} className="py-10 md:px-8 first:md:pl-0 last:md:pr-0">
+              <p className="font-condensed text-6xl font-semibold text-pine/20">0{i + 1}</p>
               <h3 className="font-display mt-2 text-2xl">{q}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">{a}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
-      <section id="how" className="mx-auto max-w-6xl px-5 py-20">
-        <p className="label">How it works</p>
-        <h2 className="font-display mt-3 max-w-xl text-4xl">Four minutes in, you have a direction.</h2>
-        <div className="mt-10 grid gap-8 md:grid-cols-4">
-          {[
-            [UserRound, "Tell us about you", "Education, interests, skills and the time you have. Paste a resume if you like."],
-            [Compass, "See your matches", "Career paths that fit you, plus an estimate for every skill and the evidence behind it."],
-            [ClipboardCheck, "Check your level", "A 2-minute quiz written for your level corrects the estimate."],
-            [Map, "Follow your plan", "Roadmap, projects, progress and interview prep in one place."],
-          ].map(([Icon, t, d], i) => {
-            const I = Icon as typeof Compass;
-            return (
-              <div key={t as string} className="relative">
-                <div className="flex items-center gap-3">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-pine/30 text-pine"><I className="h-[18px] w-[18px]" strokeWidth={1.75} /></span>
-                  {i < 3 && <span className="hidden h-px flex-1 bg-line md:block" />}
-                </div>
-                <h3 className="mt-4 font-semibold">{t as string}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-muted">{d as string}</p>
-              </div>
-            );
-          })}
+      <section id="how" className="mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 lg:grid-cols-[1fr_1fr]">
+        <div>
+          <Reveal>
+            <p className="label">How it works</p>
+            <h2 className="font-display mt-3 max-w-md text-4xl">Four minutes in, you have a direction.</h2>
+          </Reveal>
+          <ol className="mt-10 space-y-7">
+            {[
+              [UserRound, "Tell us about you", "Education, interests, skills and the time you have. Paste a resume if you like."],
+              [Compass, "See your matches", "Career paths that fit you, plus an estimate for every skill and the evidence behind it."],
+              [ClipboardCheck, "Check your level", "A 2-minute quiz written for your level corrects the estimate."],
+              [Map, "Follow your plan", "Roadmap, projects, progress and interview prep in one place, updating as you grow."],
+            ].map(([Icon, t, d], i) => {
+              const I = Icon as typeof Compass;
+              return (
+                <Reveal key={t as string} delay={i * 110}>
+                  <li className="flex gap-4">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-pine/30 text-pine"><I className="h-[18px] w-[18px]" strokeWidth={1.75} /></span>
+                    <div>
+                      <h3 className="font-semibold"><span className="mr-2 font-mono text-xs text-muted">0{i + 1}</span>{t as string}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted">{d as string}</p>
+                    </div>
+                  </li>
+                </Reveal>
+              );
+            })}
+          </ol>
         </div>
+        <Reveal delay={150}><Preview /></Reveal>
       </section>
 
       <section id="modules" className="bg-pine py-20 text-paper">
@@ -96,14 +85,16 @@ export function Landing() {
           <p className="label !text-paper/60">What you get</p>
           <h2 className="font-display mt-3 max-w-2xl text-4xl">Seven tools that work together, plus one idea of our own.</h2>
           <div className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2">
-            {MODULES.map((m) => (
-              <div key={m.n} className="flex gap-5 border-t border-paper/15 pt-6">
-                <span className="w-7 shrink-0 font-mono text-xs text-lime">{m.n}</span>
-                <div>
-                  <h3 className="flex items-center gap-2 text-lg font-semibold"><m.icon className="h-4 w-4 text-lime" strokeWidth={1.75} />{m.t}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-paper/70">{m.d}</p>
+            {MODULES.map((m, i) => (
+              <Reveal key={m.n} delay={(i % 2) * 120}>
+                <div className="group flex gap-5 border-t border-paper/15 pt-6 transition hover:border-lime/60">
+                  <span className="w-7 shrink-0 font-mono text-xs text-lime">{m.n}</span>
+                  <div>
+                    <h3 className="flex items-center gap-2 text-lg font-semibold"><m.icon className="h-4 w-4 text-lime transition group-hover:rotate-12" strokeWidth={1.75} />{m.t}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-paper/70">{m.d}</p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
