@@ -1,12 +1,94 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-dm), system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  --color-paper: #f4f1ea;
+  --color-card: #ffffff;
+  --color-ink: #18211c;
+  --color-muted: #5f6b64;
+  --color-line: #e2ddd2;
+  --color-pine: #1f4b3a;
+  --color-pine-2: #2d6b53;
+  --color-pine-soft: #e5eee8;
+  --color-lime: #dcef6c;
+  --color-sky: #3b6ea8;
+  --color-sky-soft: #e8eff7;
+  --color-brick: #a8443a;
+  --color-brick-soft: #f6e7e4;
+  --color-sand: #efe8d8;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: #f8fafc;
-  color: #0f172a;
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+.label {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* highlighter-pen effect for a few key words */
+.mark {
+  background: linear-gradient(104deg, transparent 0.6%, var(--color-lime) 2%, var(--color-lime) 97%, transparent 99%);
+  background-size: 100% 42%;
+  background-position: 0 88%;
+  background-repeat: no-repeat;
+  padding: 0 0.1em;
+}
+
+.dots {
+  background-image: radial-gradient(rgb(24 33 28 / 0.09) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.4s ease both;
+}
+
+input[type="range"] {
+  accent-color: var(--color-pine);
+}
+input[type="checkbox"] {
+  accent-color: var(--color-pine);
+}
+
+@media print {
+  body {
+    background: white;
+  }
 }

@@ -78,6 +78,13 @@ export const SKILLS: Record<string, SkillInfo> = {
     aliases: ["excel", "spreadsheet", "google sheets", "vlookup", "pivot"],
     resources: [{ title: "Microsoft Excel Training", url: "https://support.microsoft.com/en-us/excel" }],
   },
+  "Mathematics for ML": {
+    aliases: ["linear algebra", "calculus", "maths", "mathematics", "math", "matrices", "probability"],
+    resources: [
+      { title: "Khan Academy Linear Algebra", url: "https://www.khanacademy.org/math/linear-algebra" },
+      { title: "3Blue1Brown: Essence of Linear Algebra", url: "https://www.3blue1brown.com/topics/linear-algebra" },
+    ],
+  },
   Statistics: {
     aliases: ["statistics", "probability", "hypothesis", "regression"],
     resources: [{ title: "Khan Academy Statistics & Probability", url: "https://www.khanacademy.org/math/statistics-probability" }],
@@ -162,6 +169,7 @@ export const SKILLS: Record<string, SkillInfo> = {
 
 export interface RoleInfo {
   description: string;
+  interests: string[]; // interest keywords used for offline career matching
   skills: { name: string; importance: Importance; target: number }[];
   projects: string[];
 }
@@ -169,6 +177,7 @@ export interface RoleInfo {
 export const ROLES: Record<string, RoleInfo> = {
   "Software Development Engineer": {
     description: "Builds and ships software at product companies. Placement interviews focus on DSA and CS fundamentals.",
+    interests: ["coding", "problem solving", "dsa", "competitive programming", "software", "apps", "algorithms"],
     skills: [
       { name: "Data Structures & Algorithms", importance: 3, target: 80 },
       { name: "CS Fundamentals", importance: 3, target: 75 },
@@ -180,8 +189,9 @@ export const ROLES: Record<string, RoleInfo> = {
     ],
     projects: ["URL shortener with analytics", "Placement-prep DSA tracker", "Real-time chat app"],
   },
-  "Full Stack Web Developer": {
+  "Full Stack Developer": {
     description: "Builds complete web apps, from UI to APIs and databases.",
+    interests: ["web", "websites", "apps", "building", "startups", "frontend", "backend", "design"],
     skills: [
       { name: "HTML & CSS", importance: 3, target: 80 },
       { name: "JavaScript", importance: 3, target: 80 },
@@ -196,6 +206,7 @@ export const ROLES: Record<string, RoleInfo> = {
   },
   "Data Analyst": {
     description: "Turns business data into insights and dashboards. High demand across Indian startups and MNCs.",
+    interests: ["data", "numbers", "excel", "business", "patterns", "insights", "stats", "cricket"],
     skills: [
       { name: "SQL", importance: 3, target: 80 },
       { name: "Excel", importance: 3, target: 80 },
@@ -207,21 +218,37 @@ export const ROLES: Record<string, RoleInfo> = {
     ],
     projects: ["IPL match analytics dashboard", "Zomato/Swiggy restaurant trends analysis", "Indian startup funding EDA"],
   },
-  "Data Scientist / ML Engineer": {
-    description: "Builds predictive models and ML systems from data.",
+  "AI/ML Engineer": {
+    description: "Designs, trains and deploys machine-learning models that power intelligent products.",
+    interests: ["artificial intelligence", "ai", "machine learning", "ml", "problem solving", "math", "robots", "deep learning"],
     skills: [
-      { name: "Python", importance: 3, target: 85 },
-      { name: "Statistics", importance: 3, target: 75 },
-      { name: "Pandas", importance: 3, target: 75 },
+      { name: "Python", importance: 3, target: 80 },
+      { name: "Mathematics for ML", importance: 3, target: 70 },
+      { name: "Statistics", importance: 2, target: 65 },
       { name: "Machine Learning", importance: 3, target: 75 },
+      { name: "Pandas", importance: 2, target: 65 },
       { name: "Deep Learning", importance: 2, target: 60 },
-      { name: "SQL", importance: 2, target: 65 },
       { name: "Git & GitHub", importance: 1, target: 60 },
     ],
-    projects: ["Crop yield prediction for Indian states", "Fake news classifier (Hindi/English)", "House price predictor for Indian metros"],
+    projects: ["Crop yield prediction for Indian states", "Hindi/English fake news classifier", "Handwritten Devanagari digit recogniser"],
+  },
+  "Data Scientist": {
+    description: "Finds answers in data with statistics and ML, then tells the story to decision makers.",
+    interests: ["artificial intelligence", "ai", "data", "statistics", "problem solving", "math", "research", "patterns"],
+    skills: [
+      { name: "Python", importance: 3, target: 80 },
+      { name: "Statistics", importance: 3, target: 75 },
+      { name: "Pandas", importance: 3, target: 75 },
+      { name: "Machine Learning", importance: 3, target: 70 },
+      { name: "SQL", importance: 2, target: 70 },
+      { name: "Data Visualization", importance: 2, target: 65 },
+      { name: "Mathematics for ML", importance: 1, target: 55 },
+    ],
+    projects: ["House price predictor for Indian metros", "Customer churn analysis for a telecom dataset", "Air quality (AQI) trends across Indian cities"],
   },
   "AI Engineer (GenAI)": {
     description: "Builds products on top of large language models: chatbots, RAG, AI agents.",
+    interests: ["genai", "llm", "chatbot", "chatgpt", "generative", "agents", "prompt"],
     skills: [
       { name: "Python", importance: 3, target: 80 },
       { name: "Generative AI & LLMs", importance: 3, target: 75 },
@@ -234,6 +261,7 @@ export const ROLES: Record<string, RoleInfo> = {
   },
   "UI/UX Designer": {
     description: "Designs how digital products look, feel and work for users.",
+    interests: ["design", "art", "drawing", "user", "creative", "ui", "ux", "psychology"],
     skills: [
       { name: "Figma", importance: 3, target: 85 },
       { name: "UX Research", importance: 3, target: 75 },
@@ -245,6 +273,7 @@ export const ROLES: Record<string, RoleInfo> = {
   },
   "Cloud / DevOps Engineer": {
     description: "Deploys, automates and scales infrastructure and pipelines.",
+    interests: ["cloud", "servers", "automation", "linux", "infrastructure", "devops"],
     skills: [
       { name: "Linux", importance: 3, target: 80 },
       { name: "Docker", importance: 3, target: 75 },
@@ -258,6 +287,7 @@ export const ROLES: Record<string, RoleInfo> = {
   },
   "Cybersecurity Analyst": {
     description: "Protects systems and data; monitors, detects and responds to threats.",
+    interests: ["security", "hacking", "networks", "privacy", "puzzles", "ctf"],
     skills: [
       { name: "Networking", importance: 3, target: 80 },
       { name: "Linux", importance: 3, target: 75 },
@@ -270,6 +300,26 @@ export const ROLES: Record<string, RoleInfo> = {
 };
 
 export const ROLE_NAMES = Object.keys(ROLES);
+
+/** Where to find opportunities. The AI picks from this list, so links are always real. */
+export const PLATFORMS: { name: string; url: string; tags: string[] }[] = [
+  { name: "Internshala", url: "https://internshala.com", tags: ["all", "internship"] },
+  { name: "LinkedIn Jobs", url: "https://www.linkedin.com/jobs/", tags: ["all", "job", "internship"] },
+  { name: "Unstop", url: "https://unstop.com", tags: ["all", "hackathon", "internship"] },
+  { name: "Wellfound (startups)", url: "https://wellfound.com", tags: ["all", "job", "startup"] },
+  { name: "Naukri", url: "https://www.naukri.com", tags: ["all", "job"] },
+  { name: "Devfolio hackathons", url: "https://devfolio.co/hackathons", tags: ["dev", "hackathon"] },
+  { name: "Kaggle Competitions", url: "https://www.kaggle.com/competitions", tags: ["data", "competition"] },
+  { name: "Google Summer of Code", url: "https://summerofcode.withgoogle.com", tags: ["dev", "open-source"] },
+  { name: "Behance", url: "https://www.behance.net", tags: ["design", "portfolio"] },
+  { name: "TryHackMe", url: "https://tryhackme.com", tags: ["security", "practice"] },
+];
+
+export function platformsFor(role: string) {
+  const r = role.toLowerCase();
+  const tag = /data|ml|ai/.test(r) ? "data" : /design|ux|ui/.test(r) ? "design" : /security|cyber/.test(r) ? "security" : "dev";
+  return PLATFORMS.filter((p) => p.tags.includes("all") || p.tags.includes(tag));
+}
 
 export function findRole(name: string): string | undefined {
   const n = name.trim().toLowerCase();
@@ -325,6 +375,10 @@ export const QUIZ_BANK: Record<string, BankQ[]> = {
   Excel: [
     { question: "Which feature best summarises sales by region in seconds?", options: ["Pivot Table", "Conditional Formatting", "Freeze Panes", "Text to Columns"], answer: 0, explanation: "Pivot tables aggregate data by any field quickly." },
     { question: "XLOOKUP / VLOOKUP is used to…", options: ["Find a value in a table and return a matching value", "Sort data", "Create charts", "Remove duplicates"], answer: 0, explanation: "Lookup functions fetch related values from another range." },
+  ],
+  "Mathematics for ML": [
+    { question: "What is the result of multiplying a 2×3 matrix by a 3×4 matrix?", options: ["A 2×4 matrix", "A 3×3 matrix", "A 4×2 matrix", "It is undefined"], answer: 0, explanation: "Inner dimensions (3) must match; the result takes the outer dimensions 2×4." },
+    { question: "In gradient descent, the gradient tells you…", options: ["The direction of steepest increase of the loss", "The final accuracy", "The number of epochs", "The learning rate"], answer: 0, explanation: "We step in the opposite direction of the gradient to reduce loss." },
   ],
   Statistics: [
     { question: "Which measure is least affected by outliers?", options: ["Median", "Mean", "Range", "Standard deviation"], answer: 0, explanation: "The median depends on order, not on extreme values." },
@@ -383,4 +437,17 @@ export const QUIZ_BANK: Record<string, BankQ[]> = {
     { question: "Which attack injects malicious SQL through an input field?", options: ["SQL injection", "Phishing", "DDoS", "Brute force"], answer: 0, explanation: "Use parameterised queries to prevent it." },
     { question: "The 'A' in the CIA triad stands for…", options: ["Availability", "Authentication", "Authorization", "Auditing"], answer: 0, explanation: "Confidentiality, Integrity, Availability." },
   ],
+};
+
+/** Prerequisite-friendly learning order: foundations first. Roadmaps follow this order. */
+export const LEARNING_ORDER = [
+  "HTML & CSS", "Python", "Mathematics for ML", "Statistics", "Excel", "SQL", "JavaScript", "Linux", "Networking",
+  "CS Fundamentals", "Data Structures & Algorithms", "Pandas", "Data Visualization", "Power BI", "React", "Node.js",
+  "REST APIs", "Machine Learning", "Deep Learning", "Generative AI & LLMs", "Docker", "Cloud (AWS)", "CI/CD",
+  "System Design", "UI Design Principles", "Figma", "UX Research", "Design Systems", "Security Fundamentals", "Git & GitHub",
+];
+
+export const learningRank = (skill: string) => {
+  const i = LEARNING_ORDER.indexOf(skill);
+  return i < 0 ? LEARNING_ORDER.length : i;
 };

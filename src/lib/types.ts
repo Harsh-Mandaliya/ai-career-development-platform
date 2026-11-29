@@ -2,8 +2,8 @@ export type Importance = 1 | 2 | 3;
 
 export interface Profile {
   name: string;
-  education: string; // e.g. "B.Tech CSE, 3rd year"
-  targetRole: string; // catalog role name or a custom role
+  education: string; // e.g. "B.Tech CSE, 2nd year"
+  targetRole: string; // catalog role name, a custom role, or "" for "not sure"
   interests: string;
   hoursPerWeek: number;
   weeks: number;
@@ -27,6 +27,7 @@ export interface CareerMatch {
 }
 
 export interface Analysis {
+  role: string; // the target role these skills are for (chosen by AI if the student was unsure)
   summary: string;
   strengths: string[];
   skills: Skill[];
@@ -59,14 +60,61 @@ export interface RoadmapTask {
 
 export interface RoadmapPhase {
   title: string;
-  weeks: string; // e.g. "Week 1-2"
-  goal: string;
+  weeks: string; // e.g. "Week 1-3"
+  focus: string; // learning focus, e.g. "Python and mathematics"
+  activity: string; // suggested activity summary
+  milestone: string; // what "done" looks like for this phase
   tasks: RoadmapTask[];
 }
 
 export interface Roadmap {
   phases: RoadmapPhase[];
   capstone: { title: string; description: string };
+  hoursPerWeek: number;
+  weeks: number;
+}
+
+export type ProjectLevel = "Beginner" | "Intermediate" | "Advanced";
+
+export interface Project {
+  id: string;
+  title: string;
+  level: ProjectLevel;
+  description: string;
+  skills: string[];
+  steps: string[];
+  outcome: string; // what it proves to a recruiter
+}
+
+export type ProjectStatus = "doing" | "done";
+
+export interface InterviewQuestion {
+  id: string;
+  question: string;
+  skill: string;
+  hint: string;
+}
+
+export interface OpportunityPack {
+  stage: "Foundation" | "Internship-ready" | "Job-ready";
+  verdict: string;
+  checklist: string[];
+  resumeBullets: string[];
+  platforms: { name: string; url: string; why: string }[];
+  questions: InterviewQuestion[];
+}
+
+export interface AnswerFeedback {
+  score: number; // 0-10
+  strengths: string[];
+  improve: string[];
+  betterAnswer: string;
+}
+
+export interface HistoryPoint {
+  at: string; // ISO date-time
+  readiness: number;
+  label: string;
 }
 
 export interface ChatMessage {

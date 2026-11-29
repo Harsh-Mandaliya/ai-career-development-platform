@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { NoProviderError, activeProvider, aiAnalyze, aiMentor, aiQuiz, aiRoadmap } from "@/lib/ai";
-import { demoAnalyze, demoMentor, demoQuiz, demoRoadmap } from "@/lib/demo";
+import { NoProviderError, activeProvider, aiAnalyze, aiEvaluate, aiMentor, aiOpportunities, aiProjects, aiQuiz, aiRoadmap } from "@/lib/ai";
+import { demoAnalyze, demoEvaluate, demoMentor, demoOpportunities, demoProjects, demoQuiz, demoRoadmap } from "@/lib/demo";
 
 export const maxDuration = 60;
 
@@ -8,24 +8,39 @@ export async function GET() {
   return NextResponse.json({ provider: activeProvider() });
 }
 
-export async function POST(req: Request) {
-  const { task, payload } = await req.json();
+type Handler = { ai: () => Promise<{ data: unknown; source: string }>; demo: () => unknown };
 
-  // Each task has an AI path and an offline fallback, so the demo never breaks.
-  const handlers: Record<string, { ai: () => Promise<{ data: unknown; source: string }>; demo: () => unknown }> = {
-    analyze: { ai: () => aiAnalyze(payload.profile), demo: () => demoAnalyze(payload.profile) },
-    quiz: { ai: () => aiQuiz(payload.role, payload.skills), demo: () => demoQuiz(payload.skills) },
-    roadmap: { ai: () => aiRoadmap(payload.profile, payload.skills), demo: () => demoRoadmap(payload.profile, payload.skills) },
-    mentor: { ai: () => aiMentor(payload.history, payload.context), demo: () => demoMentor(payload.history, payload.context) },
+export async function POST(req: Request) {
+  let body: { task?: string; payload?: Record<string, never> };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON" }, { status: 400 });
+  }
+  const { task, payload: p = {} as Record<string, never> } = body;
+
+  // Every task has an AI path and an offline fallback, so the product never breaks during a demo.
+  const handlers: Record<string, Handler> = {
+    analyze: { ai: () => aiAnalyze(p.profile), demo: () => demoAnalyze(p.profile) },
+    quiz: { ai: () => aiQuiz(p.role, p.skills), demo: () => demoQuiz(p.skills) },
+    roadmap: { ai: () => aiRoadmap(p.profile, p.skills), demo: () => demoRoadmap(p.profile, p.skills) },
+    projects: { ai: () => aiProjects(p.profile, p.skills), demo: () => demoProjects(p.profile, p.skills) },
+    opportunities: { ai: () => aiOpportunities(p.profile, p.skills, p.projectsDone), demo: () => demoOpportunities(p.profile, p.skills, p.projectsDone) },
+    evaluate: { ai: () => aiEvaluate(p.role, p.question, p.answer), demo: () => demoEvaluate(p.question, p.answer) },
+    mentor: { ai: () => aiMentor(p.history, p.context), demo: () => demoMentor(p.history, p.context) },
   };
-  const h = handlers[task];
+  const h = task ? handlers[task] : undefined;
   if (!h) return NextResponse.json({ error: "Unknown task" }, { status: 400 });
 
   try {
     return NextResponse.json(await h.ai());
   } catch (e) {
-    const note = e instanceof NoProviderError ? undefined : `AI unavailable (${(e as Error).message.slice(0, 120)}), so offline mode was used.`;
+    const note = e instanceof NoProviderError ? undefined : `The AI was unavailable (${(e as Error).message.slice(0, 120)}), so offline mode was used.`;
     if (note) console.error(`[ai:${task}]`, e);
-    return NextResponse.json({ data: h.demo(), source: "demo", note });
+    try {
+      return NextResponse.json({ data: h.demo(), source: "demo", note });
+    } catch (e2) {
+      return NextResponse.json({ error: `Bad request: ${(e2 as Error).message}` }, { status: 400 });
+    }
   }
 }
