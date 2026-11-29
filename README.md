@@ -76,7 +76,7 @@ flowchart LR
   U[Student] --> UI[Next.js + React UI]
   UI -- POST /api/ai --> API[API route: analyze · quiz · roadmap · projects · opportunities · evaluate · mentor]
   API --> P{Provider}
-  P -- GEMINI_API_KEY --> G[Google Gemini 2.5 Flash]
+  P -- GEMINI_API_KEY --> G[Google Gemini Flash (auto fallback chain)]
   P -- ANTHROPIC_API_KEY --> C[Anthropic Claude]
   P -- no key / error --> D[Offline rule engine]
   API <--> KB[(Knowledge base: 9 roles · 30 skills · free resources · quiz bank · platforms)]
@@ -97,7 +97,7 @@ flowchart LR
 | Framework | Next.js 15.5 (App Router), React 19, TypeScript |
 | Styling | Tailwind CSS 4, Oswald / DM Sans / JetBrains Mono (Google Fonts), Lucide icons, light + dark themes |
 | Charts | Recharts |
-| AI | Google Gemini API (`gemini-2.5-flash`, free tier), or the Anthropic Claude API via `@anthropic-ai/sdk` |
+| AI | Google Gemini API (`gemini-3.5-flash-lite` → `gemini-flash-lite-latest` → `gemini-3.5-flash`, free tier), or the Anthropic Claude API via `@anthropic-ai/sdk` |
 | Tests | Vitest (32 tests: scoring, every API task, bad input, the brief's examples, URL grounding, AI fallback, theme logic) |
 | Quality | `npm run lint` and `tsc` clean, `npm audit`: 0 vulnerabilities |
 | Hosting | Vercel |
@@ -108,7 +108,7 @@ As the submission guidelines require, here is everything this project uses:
 
 | Tool / service | How it is used |
 |---|---|
-| **Google Gemini API**, model `gemini-2.5-flash` | Default runtime AI: analysis, quiz, roadmap, projects, opportunities, interview feedback, mentor |
+| **Google Gemini API**, models `gemini-3.5-flash-lite`, `gemini-flash-lite-latest`, `gemini-3.5-flash` (tried in order) | Default runtime AI: analysis, quiz, roadmap, projects, opportunities, interview feedback, mentor |
 | **Anthropic Claude API**, model `claude-opus-5-5` (optional) | Alternative runtime provider if `ANTHROPIC_API_KEY` is set |
 | **Claude Code** (AI coding assistant) | Used during development to help write and test code. Design decisions, the product idea, content review and testing were done by me |
 | Vercel | Hosting the live demo |

@@ -44,20 +44,48 @@ async function callClaude(system: string, user: string): Promise<string> {
   return res.content.map((b) => (b.type === "text" ? b.text : "")).join("");
 }
 
+// Tried in order. Google retires and rate-limits models often, so a busy (429/503),
+// retired (404) or slow model just hands over to the next one.
+// Lite models answer in ~3s (full Flash takes 15-25s), which matters for an interactive app.
+export const GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];
+const GEMINI_BUDGET_MS = 50000; // stays under the 60s serverless limit
+const GEMINI_ATTEMPT_MS = 25000;
+
 async function callGemini(system: string, user: string, json = true): Promise<string> {
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
-    body: JSON.stringify({
-      systemInstruction: { parts: [{ text: system }] },
-      contents: [{ role: "user", parts: [{ text: user }] }],
-      generationConfig: { ...(json ? { responseMimeType: "application/json" } : {}), temperature: 0.6 },
-    }),
+  const models = [...new Set([process.env.GEMINI_MODEL, ...GEMINI_MODELS].filter(Boolean) as string[])];
+  const body = JSON.stringify({
+    systemInstruction: { parts: [{ text: system }] },
+    contents: [{ role: "user", parts: [{ text: user }] }],
+    generationConfig: { ...(json ? { responseMimeType: "application/json" } : {}), temperature: 0.6 },
   });
-  if (!r.ok) throw new Error(`Gemini error ${r.status}: ${(await r.text()).slice(0, 200)}`);
-  const j = await r.json();
-  return j.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
+  let lastError = "no model tried";
+  const deadline = Date.now() + GEMINI_BUDGET_MS;
+  for (const model of models) {
+    const left = deadline - Date.now();
+    if (left < 3000) break;
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY! },
+        body,
+        signal: AbortSignal.timeout(Math.min(GEMINI_ATTEMPT_MS, left)),
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const text = j.candidates?.[0]?.content?.parts?.map((p: { text?: string }) => p.text ?? "").join("") ?? "";
+        if (text.trim()) return text;
+        lastError = `${model}: empty response`;
+        continue;
+      }
+      lastError = `${model}: HTTP ${r.status}`;
+      // bad key or bad request: switching models will not help
+      if (r.status === 400 || r.status === 401 || r.status === 403) throw new Error(`Gemini error ${r.status}: ${(await r.text()).slice(0, 160)}`);
+    } catch (e) {
+      if ((e as Error).message.startsWith("Gemini error")) throw e;
+      lastError = `${model}: ${(e as Error).name === "TimeoutError" ? "timed out" : (e as Error).message}`;
+    }
+  }
+  throw new Error(`All Gemini models unavailable (${lastError})`);
 }
 
 async function generateText(system: string, user: string, json: boolean): Promise<{ raw: string; source: AISource }> {

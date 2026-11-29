@@ -96,6 +96,27 @@ describe("/api/ai grounding with a live provider", () => {
     urls.forEach((u) => expect(allowed.has(u!)).toBe(true));
   });
 
+  it("moves to the next Gemini model when one is busy or retired", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    vi.stubEnv("GEMINI_API_KEY", "test-key");
+    vi.stubEnv("GEMINI_MODEL", "");
+    const analysis = { role: "AI/ML Engineer", summary: "ok", strengths: ["a"], skills: [{ name: "Python", importance: 3, target: 80, level: 40, evidence: "quiz app" }], matches: [{ role: "AI/ML Engineer", fit: 80, why: "fits" }] };
+    const urls: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        urls.push(url);
+        if (urls.length === 1) return new Response("busy", { status: 503 });
+        if (urls.length === 2) return new Response("retired", { status: 404 });
+        return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(analysis) }] } }] }), { status: 200 });
+      }),
+    );
+    const { body } = await call("analyze", { profile: { ...profile, targetRole: "AI/ML Engineer" } });
+    expect(body.source).toBe("gemini");
+    expect(urls).toHaveLength(3);
+    expect(new Set(urls).size).toBe(3); // three different models were tried
+  });
+
   it("falls back to offline mode with a note when the provider errors", async () => {
     vi.stubEnv("ANTHROPIC_API_KEY", "");
     vi.stubEnv("GEMINI_API_KEY", "test-key");
