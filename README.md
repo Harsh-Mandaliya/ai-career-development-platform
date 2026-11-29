@@ -240,6 +240,49 @@ No API key? The app still runs fully in **offline mode**.
 | TypeScript · ESLint | Clean |
 | Browser console / network | 0 errors · no failed requests |
 
+## 12. 📁 Project structure
+
+```
+src/app/page.tsx              screens: landing → onboarding → app
+src/app/api/ai/route.ts       AI endpoint with offline fallback
+src/components/               hero, landing, onboarding, shell, sections, ui
+src/lib/                      ai, knowledge base, scoring, offline engine, state, theme
+tests/                        Vitest suites
+scripts/                      live-check, demo recording, deploy helper
+docs/                         demo video and poster
+```
+
+## 13. 🔭 What's next
+- PDF resume parsing, plus GitHub and LinkedIn import as extra skill evidence
+- Voice mock interviews
+- Live internship listings matched to each student's readiness
+- Hindi and regional-language support
+- A placement-cell dashboard so colleges can see cohort readiness
+
 ---
 
-<!-- more sections -->
+## 14. 👤 Author & contributions
+
+<table>
+<tr>
+<td width="96"><img src="https://github.com/Harsh-Mandaliya.png" width="80" alt="Harsh Mandaliya" /></td>
+<td><b>Harsh Mandaliya</b> · <a href="https://github.com/Harsh-Mandaliya">@Harsh-Mandaliya</a><br/>Author and owner of this project and submission.</td>
+</tr>
+</table>
+
+| Area | Done by |
+|---|---|
+| Product idea, problem understanding, feature decisions and priorities | **Harsh** |
+| Design direction: motion-hero reference, brand name, colours, no-orange rule, light/dark, UX feedback | **Harsh** |
+| UI design and code implementation | **Claude** (AI pair-programmer), directed and reviewed by Harsh |
+| AI prompts and integration | **Claude**, reviewed by Harsh |
+| Deployment: GitHub, Vercel, API keys, build fixes | **Harsh** (with Claude's help on the build fixes) |
+| Manual testing | **Harsh** |
+| Automated tests | **Claude** |
+| Demo video | Recorded from the real app with a script written with Claude; reviewed by Harsh |
+| Documentation and submission | **Harsh**, with Claude's help |
+
+**Overall contribution (author's estimate): 60% Harsh · 40% AI (Claude by Anthropic).**
+All AI tools used are disclosed in §9, as the hackathon rules require.
+
+<p align="center"><sub>Made with care in Ahmedabad, India · Build Your Career AI Hackathon 2026</sub></p>
